@@ -1,0 +1,1633 @@
+{
+ "id": "people-pleasing",
+ "aspect": 1.29412,
+ "pages": [
+  {
+   "n": 1,
+   "src": "p01.webp",
+   "small": "p01-s.webp",
+   "verso": "v01.webp",
+   "text": "",
+   "fields": []
+  },
+  {
+   "n": 2,
+   "src": "p02.webp",
+   "small": "p02-s.webp",
+   "verso": "v02.webp",
+   "text": "People-Pleasing",
+   "fields": []
+  },
+  {
+   "n": 3,
+   "src": "p03.webp",
+   "small": "p03-s.webp",
+   "verso": "v03.webp",
+   "text": "People-Pleasing Data Collection You are going to reflect on times you remember people-pleasing in sexual situations. A \u2018sexual situation\u2019 can be anything from a stranger talking to you in a caf\u00e9, to texting, to being naked with someone you\u2019ve been in a long-term relationship with or with a group of strangers. This data collection is for you. There are no rules about the kind of situations you focus on \u2013 choose any situations that feel relevant to you. Think back into the past. You can go far back, or focus on recent situations, or a mixture of both. Use the table below to help you remember. You can note down aspects of the situation in the right-hand column. Note down the name of the person/people you were with (or the type of person \u2013 like \u2018stranger\u2019, \u2018long-term boyfriend\u2019, \u2018guys from club\u2019) in the middle column. Choose 16 different moments that stand out in your memory where you remember people-pleasing during a sexual situation. These moments might all be related to your interactions with one person, or describe interactions with lots of different people. It\u2019s completely up to you. Moment of people-pleasing Person you were with Situation E.g. let him hold my face in his hands Use abbreviations / code names if you wish. E.g. Daniel Where were you? What was happening? Make notes to help you remember. E.g. my old flat, everyone had left 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16",
+   "fields": [
+    {
+     "id": "p3-row01-moment",
+     "label": "Moment 1: moment",
+     "row": 1,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.41263,
+     "w": 0.28267,
+     "h": 0.03275
+    },
+    {
+     "id": "p3-row01-person",
+     "label": "Moment 1: person",
+     "row": 1,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.41263,
+     "w": 0.22609,
+     "h": 0.03275
+    },
+    {
+     "id": "p3-row01-situation",
+     "label": "Moment 1: situation",
+     "row": 1,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.41263,
+     "w": 0.41174,
+     "h": 0.03275
+    },
+    {
+     "id": "p3-row02-moment",
+     "label": "Moment 2: moment",
+     "row": 2,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.44538,
+     "w": 0.28267,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row02-person",
+     "label": "Moment 2: person",
+     "row": 2,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.44538,
+     "w": 0.22609,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row02-situation",
+     "label": "Moment 2: situation",
+     "row": 2,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.44538,
+     "w": 0.41174,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row03-moment",
+     "label": "Moment 3: moment",
+     "row": 3,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.47067,
+     "w": 0.28267,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row03-person",
+     "label": "Moment 3: person",
+     "row": 3,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.47067,
+     "w": 0.22609,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row03-situation",
+     "label": "Moment 3: situation",
+     "row": 3,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.47067,
+     "w": 0.41174,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row04-moment",
+     "label": "Moment 4: moment",
+     "row": 4,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.49596,
+     "w": 0.28267,
+     "h": 0.0251
+    },
+    {
+     "id": "p3-row04-person",
+     "label": "Moment 4: person",
+     "row": 4,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.49596,
+     "w": 0.22609,
+     "h": 0.0251
+    },
+    {
+     "id": "p3-row04-situation",
+     "label": "Moment 4: situation",
+     "row": 4,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.49596,
+     "w": 0.41174,
+     "h": 0.0251
+    },
+    {
+     "id": "p3-row05-moment",
+     "label": "Moment 5: moment",
+     "row": 5,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.52106,
+     "w": 0.28267,
+     "h": 0.03121
+    },
+    {
+     "id": "p3-row05-person",
+     "label": "Moment 5: person",
+     "row": 5,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.52106,
+     "w": 0.22609,
+     "h": 0.03121
+    },
+    {
+     "id": "p3-row05-situation",
+     "label": "Moment 5: situation",
+     "row": 5,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.52106,
+     "w": 0.41174,
+     "h": 0.03121
+    },
+    {
+     "id": "p3-row06-moment",
+     "label": "Moment 6: moment",
+     "row": 6,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.55227,
+     "w": 0.28267,
+     "h": 0.03157
+    },
+    {
+     "id": "p3-row06-person",
+     "label": "Moment 6: person",
+     "row": 6,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.55227,
+     "w": 0.22609,
+     "h": 0.03157
+    },
+    {
+     "id": "p3-row06-situation",
+     "label": "Moment 6: situation",
+     "row": 6,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.55227,
+     "w": 0.41174,
+     "h": 0.03157
+    },
+    {
+     "id": "p3-row07-moment",
+     "label": "Moment 7: moment",
+     "row": 7,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.58384,
+     "w": 0.28267,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row07-person",
+     "label": "Moment 7: person",
+     "row": 7,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.58384,
+     "w": 0.22609,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row07-situation",
+     "label": "Moment 7: situation",
+     "row": 7,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.58384,
+     "w": 0.41174,
+     "h": 0.02529
+    },
+    {
+     "id": "p3-row08-moment",
+     "label": "Moment 8: moment",
+     "row": 8,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.60913,
+     "w": 0.28267,
+     "h": 0.03471
+    },
+    {
+     "id": "p3-row08-person",
+     "label": "Moment 8: person",
+     "row": 8,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.60913,
+     "w": 0.22609,
+     "h": 0.03471
+    },
+    {
+     "id": "p3-row08-situation",
+     "label": "Moment 8: situation",
+     "row": 8,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.60913,
+     "w": 0.41174,
+     "h": 0.03471
+    },
+    {
+     "id": "p3-row09-moment",
+     "label": "Moment 9: moment",
+     "row": 9,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.64384,
+     "w": 0.28267,
+     "h": 0.02922
+    },
+    {
+     "id": "p3-row09-person",
+     "label": "Moment 9: person",
+     "row": 9,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.64384,
+     "w": 0.22609,
+     "h": 0.02922
+    },
+    {
+     "id": "p3-row09-situation",
+     "label": "Moment 9: situation",
+     "row": 9,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.64384,
+     "w": 0.41174,
+     "h": 0.02922
+    },
+    {
+     "id": "p3-row10-moment",
+     "label": "Moment 10: moment",
+     "row": 10,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.67306,
+     "w": 0.28267,
+     "h": 0.03431
+    },
+    {
+     "id": "p3-row10-person",
+     "label": "Moment 10: person",
+     "row": 10,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.67306,
+     "w": 0.22609,
+     "h": 0.03431
+    },
+    {
+     "id": "p3-row10-situation",
+     "label": "Moment 10: situation",
+     "row": 10,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.67306,
+     "w": 0.41174,
+     "h": 0.03431
+    },
+    {
+     "id": "p3-row11-moment",
+     "label": "Moment 11: moment",
+     "row": 11,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.70737,
+     "w": 0.28267,
+     "h": 0.03824
+    },
+    {
+     "id": "p3-row11-person",
+     "label": "Moment 11: person",
+     "row": 11,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.70737,
+     "w": 0.22609,
+     "h": 0.03824
+    },
+    {
+     "id": "p3-row11-situation",
+     "label": "Moment 11: situation",
+     "row": 11,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.70737,
+     "w": 0.41174,
+     "h": 0.03824
+    },
+    {
+     "id": "p3-row12-moment",
+     "label": "Moment 12: moment",
+     "row": 12,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.7456,
+     "w": 0.28267,
+     "h": 0.03554
+    },
+    {
+     "id": "p3-row12-person",
+     "label": "Moment 12: person",
+     "row": 12,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.7456,
+     "w": 0.22609,
+     "h": 0.03554
+    },
+    {
+     "id": "p3-row12-situation",
+     "label": "Moment 12: situation",
+     "row": 12,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.7456,
+     "w": 0.41174,
+     "h": 0.03554
+    },
+    {
+     "id": "p3-row13-moment",
+     "label": "Moment 13: moment",
+     "row": 13,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.78114,
+     "w": 0.28267,
+     "h": 0.03431
+    },
+    {
+     "id": "p3-row13-person",
+     "label": "Moment 13: person",
+     "row": 13,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.78114,
+     "w": 0.22609,
+     "h": 0.03431
+    },
+    {
+     "id": "p3-row13-situation",
+     "label": "Moment 13: situation",
+     "row": 13,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.78114,
+     "w": 0.41174,
+     "h": 0.03431
+    },
+    {
+     "id": "p3-row14-moment",
+     "label": "Moment 14: moment",
+     "row": 14,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.81546,
+     "w": 0.28267,
+     "h": 0.03744
+    },
+    {
+     "id": "p3-row14-person",
+     "label": "Moment 14: person",
+     "row": 14,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.81546,
+     "w": 0.22609,
+     "h": 0.03744
+    },
+    {
+     "id": "p3-row14-situation",
+     "label": "Moment 14: situation",
+     "row": 14,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.81546,
+     "w": 0.41174,
+     "h": 0.03744
+    },
+    {
+     "id": "p3-row15-moment",
+     "label": "Moment 15: moment",
+     "row": 15,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.8529,
+     "w": 0.28267,
+     "h": 0.03745
+    },
+    {
+     "id": "p3-row15-person",
+     "label": "Moment 15: person",
+     "row": 15,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.8529,
+     "w": 0.22609,
+     "h": 0.03745
+    },
+    {
+     "id": "p3-row15-situation",
+     "label": "Moment 15: situation",
+     "row": 15,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.8529,
+     "w": 0.41174,
+     "h": 0.03745
+    },
+    {
+     "id": "p3-row16-moment",
+     "label": "Moment 16: moment",
+     "row": 16,
+     "col": "moment",
+     "x": 0.04754,
+     "y": 0.89035,
+     "w": 0.28267,
+     "h": 0.02564
+    },
+    {
+     "id": "p3-row16-person",
+     "label": "Moment 16: person",
+     "row": 16,
+     "col": "person",
+     "x": 0.33021,
+     "y": 0.89035,
+     "w": 0.22609,
+     "h": 0.02564
+    },
+    {
+     "id": "p3-row16-situation",
+     "label": "Moment 16: situation",
+     "row": 16,
+     "col": "situation",
+     "x": 0.5563,
+     "y": 0.89035,
+     "w": 0.41174,
+     "h": 0.02564
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "src": "p04.webp",
+   "small": "p04-s.webp",
+   "verso": "v04.webp",
+   "text": "People-Pleasing Data Collection Now, for each of these moments of people-pleasing, you are going to reflect on why you think you prioritised the other person\u2019s feelings or desires, and how it made you feel. Moment of people-pleasing Person you were with Situation The reasons why you people-pleased How the people-pleasing made you feel afterwards E.g. let him hold my face in his hands Use abbreviations / code names if you wish. E.g. Daniel Where were you? What was happening? Make notes to help you remember. E.g. my old flat, everyone had left Choose one or two of the reasons below. Write down the main feeling you can remember having afterwards, or the feeling you have now when you recall the memory. Use the emotion wheel on the next page to put your emotion into one of the six main categories E.g. resentful - angry 1. I didn\u2019t want the other person to feel bad / their needs felt more important than mine Happy 2. I felt pressured / obligated / afraid e.g. afraid of what would happen if I didn\u2019t do what they wanted Surprised 3. I felt shameful / self-conscious / undeserving Fearful 4. I didn\u2019t know what I wanted instead / I didn\u2019t know how to ask for what I wanted Angry 5. I wanted to feel validated / connected / loved Disgusted 6. I wanted to get something \u2018in exchange\u2019 (money, affection, their good mood) Sad 7. Any other reason? (To get it out of the way? I didn\u2019t mind doing it so I may as well? \u2026). Write another reason here if you wish:________________________________ 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16",
+   "fields": [
+    {
+     "id": "p4-row01-moment",
+     "label": "Moment 1: moment",
+     "row": 1,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.55737,
+     "w": 0.09811,
+     "h": 0.02863
+    },
+    {
+     "id": "p4-row01-person",
+     "label": "Moment 1: person",
+     "row": 1,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.55737,
+     "w": 0.10724,
+     "h": 0.02863
+    },
+    {
+     "id": "p4-row01-situation",
+     "label": "Moment 1: situation",
+     "row": 1,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.55737,
+     "w": 0.16883,
+     "h": 0.02863
+    },
+    {
+     "id": "p4-row01-reasons",
+     "label": "Moment 1: reasons",
+     "row": 1,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.55737,
+     "w": 0.28949,
+     "h": 0.02863
+    },
+    {
+     "id": "p4-row01-feeling",
+     "label": "Moment 1: feeling",
+     "row": 1,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.55737,
+     "w": 0.24636,
+     "h": 0.02863
+    },
+    {
+     "id": "p4-row02-moment",
+     "label": "Moment 2: moment",
+     "row": 2,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.586,
+     "w": 0.09811,
+     "h": 0.02667
+    },
+    {
+     "id": "p4-row02-person",
+     "label": "Moment 2: person",
+     "row": 2,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.586,
+     "w": 0.10724,
+     "h": 0.02667
+    },
+    {
+     "id": "p4-row02-situation",
+     "label": "Moment 2: situation",
+     "row": 2,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.586,
+     "w": 0.16883,
+     "h": 0.02667
+    },
+    {
+     "id": "p4-row02-reasons",
+     "label": "Moment 2: reasons",
+     "row": 2,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.586,
+     "w": 0.28949,
+     "h": 0.02667
+    },
+    {
+     "id": "p4-row02-feeling",
+     "label": "Moment 2: feeling",
+     "row": 2,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.586,
+     "w": 0.24636,
+     "h": 0.02667
+    },
+    {
+     "id": "p4-row03-moment",
+     "label": "Moment 3: moment",
+     "row": 3,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.61266,
+     "w": 0.09811,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row03-person",
+     "label": "Moment 3: person",
+     "row": 3,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.61266,
+     "w": 0.10724,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row03-situation",
+     "label": "Moment 3: situation",
+     "row": 3,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.61266,
+     "w": 0.16883,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row03-reasons",
+     "label": "Moment 3: reasons",
+     "row": 3,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.61266,
+     "w": 0.28949,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row03-feeling",
+     "label": "Moment 3: feeling",
+     "row": 3,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.61266,
+     "w": 0.24636,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row04-moment",
+     "label": "Moment 4: moment",
+     "row": 4,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.63502,
+     "w": 0.09811,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row04-person",
+     "label": "Moment 4: person",
+     "row": 4,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.63502,
+     "w": 0.10724,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row04-situation",
+     "label": "Moment 4: situation",
+     "row": 4,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.63502,
+     "w": 0.16883,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row04-reasons",
+     "label": "Moment 4: reasons",
+     "row": 4,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.63502,
+     "w": 0.28949,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row04-feeling",
+     "label": "Moment 4: feeling",
+     "row": 4,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.63502,
+     "w": 0.24636,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row05-moment",
+     "label": "Moment 5: moment",
+     "row": 5,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.65737,
+     "w": 0.09811,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row05-person",
+     "label": "Moment 5: person",
+     "row": 5,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.65737,
+     "w": 0.10724,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row05-situation",
+     "label": "Moment 5: situation",
+     "row": 5,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.65737,
+     "w": 0.16883,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row05-reasons",
+     "label": "Moment 5: reasons",
+     "row": 5,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.65737,
+     "w": 0.28949,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row05-feeling",
+     "label": "Moment 5: feeling",
+     "row": 5,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.65737,
+     "w": 0.24636,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row06-moment",
+     "label": "Moment 6: moment",
+     "row": 6,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.67992,
+     "w": 0.09811,
+     "h": 0.02314
+    },
+    {
+     "id": "p4-row06-person",
+     "label": "Moment 6: person",
+     "row": 6,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.67992,
+     "w": 0.10724,
+     "h": 0.02314
+    },
+    {
+     "id": "p4-row06-situation",
+     "label": "Moment 6: situation",
+     "row": 6,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.67992,
+     "w": 0.16883,
+     "h": 0.02314
+    },
+    {
+     "id": "p4-row06-reasons",
+     "label": "Moment 6: reasons",
+     "row": 6,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.67992,
+     "w": 0.28949,
+     "h": 0.02314
+    },
+    {
+     "id": "p4-row06-feeling",
+     "label": "Moment 6: feeling",
+     "row": 6,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.67992,
+     "w": 0.24636,
+     "h": 0.04902
+    },
+    {
+     "id": "p4-row07-moment",
+     "label": "Moment 7: moment",
+     "row": 7,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.70306,
+     "w": 0.09811,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row07-person",
+     "label": "Moment 7: person",
+     "row": 7,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.70306,
+     "w": 0.10724,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row07-situation",
+     "label": "Moment 7: situation",
+     "row": 7,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.70306,
+     "w": 0.16883,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row07-reasons",
+     "label": "Moment 7: reasons",
+     "row": 7,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.70306,
+     "w": 0.28949,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row07-feeling",
+     "label": "Moment 7: feeling",
+     "row": 7,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.70306,
+     "w": 0.24636,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row08-moment",
+     "label": "Moment 8: moment",
+     "row": 8,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.72894,
+     "w": 0.09811,
+     "h": 0.02495
+    },
+    {
+     "id": "p4-row08-person",
+     "label": "Moment 8: person",
+     "row": 8,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.72894,
+     "w": 0.10724,
+     "h": 0.02495
+    },
+    {
+     "id": "p4-row08-situation",
+     "label": "Moment 8: situation",
+     "row": 8,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.72894,
+     "w": 0.16883,
+     "h": 0.02495
+    },
+    {
+     "id": "p4-row08-reasons",
+     "label": "Moment 8: reasons",
+     "row": 8,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.72894,
+     "w": 0.28949,
+     "h": 0.02495
+    },
+    {
+     "id": "p4-row08-feeling",
+     "label": "Moment 8: feeling",
+     "row": 8,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.72894,
+     "w": 0.24636,
+     "h": 0.02495
+    },
+    {
+     "id": "p4-row09-moment",
+     "label": "Moment 9: moment",
+     "row": 9,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.75389,
+     "w": 0.09811,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row09-person",
+     "label": "Moment 9: person",
+     "row": 9,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.75389,
+     "w": 0.10724,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row09-situation",
+     "label": "Moment 9: situation",
+     "row": 9,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.75389,
+     "w": 0.16883,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row09-reasons",
+     "label": "Moment 9: reasons",
+     "row": 9,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.75389,
+     "w": 0.28949,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row09-feeling",
+     "label": "Moment 9: feeling",
+     "row": 9,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.75389,
+     "w": 0.24636,
+     "h": 0.02255
+    },
+    {
+     "id": "p4-row10-moment",
+     "label": "Moment 10: moment",
+     "row": 10,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.77644,
+     "w": 0.09811,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row10-person",
+     "label": "Moment 10: person",
+     "row": 10,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.77644,
+     "w": 0.10724,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row10-situation",
+     "label": "Moment 10: situation",
+     "row": 10,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.77644,
+     "w": 0.16883,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row10-reasons",
+     "label": "Moment 10: reasons",
+     "row": 10,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.77644,
+     "w": 0.28949,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row10-feeling",
+     "label": "Moment 10: feeling",
+     "row": 10,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.77644,
+     "w": 0.24636,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row11-moment",
+     "label": "Moment 11: moment",
+     "row": 11,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.79879,
+     "w": 0.09811,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row11-person",
+     "label": "Moment 11: person",
+     "row": 11,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.79879,
+     "w": 0.10724,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row11-situation",
+     "label": "Moment 11: situation",
+     "row": 11,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.79879,
+     "w": 0.16883,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row11-reasons",
+     "label": "Moment 11: reasons",
+     "row": 11,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.79879,
+     "w": 0.28949,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row11-feeling",
+     "label": "Moment 11: feeling",
+     "row": 11,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.79879,
+     "w": 0.24636,
+     "h": 0.02235
+    },
+    {
+     "id": "p4-row12-moment",
+     "label": "Moment 12: moment",
+     "row": 12,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.82114,
+     "w": 0.09811,
+     "h": 0.02392
+    },
+    {
+     "id": "p4-row12-person",
+     "label": "Moment 12: person",
+     "row": 12,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.82114,
+     "w": 0.10724,
+     "h": 0.02392
+    },
+    {
+     "id": "p4-row12-situation",
+     "label": "Moment 12: situation",
+     "row": 12,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.82114,
+     "w": 0.16883,
+     "h": 0.02392
+    },
+    {
+     "id": "p4-row12-reasons",
+     "label": "Moment 12: reasons",
+     "row": 12,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.82114,
+     "w": 0.28949,
+     "h": 0.02392
+    },
+    {
+     "id": "p4-row12-feeling",
+     "label": "Moment 12: feeling",
+     "row": 12,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.82114,
+     "w": 0.24636,
+     "h": 0.02392
+    },
+    {
+     "id": "p4-row13-moment",
+     "label": "Moment 13: moment",
+     "row": 13,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.84506,
+     "w": 0.09811,
+     "h": 0.02647
+    },
+    {
+     "id": "p4-row13-person",
+     "label": "Moment 13: person",
+     "row": 13,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.84506,
+     "w": 0.10724,
+     "h": 0.02647
+    },
+    {
+     "id": "p4-row13-situation",
+     "label": "Moment 13: situation",
+     "row": 13,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.84506,
+     "w": 0.16883,
+     "h": 0.02647
+    },
+    {
+     "id": "p4-row13-reasons",
+     "label": "Moment 13: reasons",
+     "row": 13,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.84506,
+     "w": 0.28949,
+     "h": 0.02647
+    },
+    {
+     "id": "p4-row13-feeling",
+     "label": "Moment 13: feeling",
+     "row": 13,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.84506,
+     "w": 0.24636,
+     "h": 0.02647
+    },
+    {
+     "id": "p4-row14-moment",
+     "label": "Moment 14: moment",
+     "row": 14,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.87153,
+     "w": 0.09811,
+     "h": 0.02451
+    },
+    {
+     "id": "p4-row14-person",
+     "label": "Moment 14: person",
+     "row": 14,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.87153,
+     "w": 0.10724,
+     "h": 0.02451
+    },
+    {
+     "id": "p4-row14-situation",
+     "label": "Moment 14: situation",
+     "row": 14,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.87153,
+     "w": 0.16883,
+     "h": 0.02451
+    },
+    {
+     "id": "p4-row14-reasons",
+     "label": "Moment 14: reasons",
+     "row": 14,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.87153,
+     "w": 0.28949,
+     "h": 0.02451
+    },
+    {
+     "id": "p4-row14-feeling",
+     "label": "Moment 14: feeling",
+     "row": 14,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.87153,
+     "w": 0.24636,
+     "h": 0.02451
+    },
+    {
+     "id": "p4-row15-moment",
+     "label": "Moment 15: moment",
+     "row": 15,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.89604,
+     "w": 0.09811,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row15-person",
+     "label": "Moment 15: person",
+     "row": 15,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.89604,
+     "w": 0.10724,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row15-situation",
+     "label": "Moment 15: situation",
+     "row": 15,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.89604,
+     "w": 0.16883,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row15-reasons",
+     "label": "Moment 15: reasons",
+     "row": 15,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.89604,
+     "w": 0.28949,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row15-feeling",
+     "label": "Moment 15: feeling",
+     "row": 15,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.89604,
+     "w": 0.24636,
+     "h": 0.02588
+    },
+    {
+     "id": "p4-row16-moment",
+     "label": "Moment 16: moment",
+     "row": 16,
+     "col": "moment",
+     "x": 0.04755,
+     "y": 0.92192,
+     "w": 0.09811,
+     "h": 0.02284
+    },
+    {
+     "id": "p4-row16-person",
+     "label": "Moment 16: person",
+     "row": 16,
+     "col": "person",
+     "x": 0.14566,
+     "y": 0.92192,
+     "w": 0.10724,
+     "h": 0.02284
+    },
+    {
+     "id": "p4-row16-situation",
+     "label": "Moment 16: situation",
+     "row": 16,
+     "col": "situation",
+     "x": 0.2529,
+     "y": 0.92192,
+     "w": 0.16883,
+     "h": 0.02284
+    },
+    {
+     "id": "p4-row16-reasons",
+     "label": "Moment 16: reasons",
+     "row": 16,
+     "col": "reasons",
+     "x": 0.42173,
+     "y": 0.92192,
+     "w": 0.28949,
+     "h": 0.02284
+    },
+    {
+     "id": "p4-row16-feeling",
+     "label": "Moment 16: feeling",
+     "row": 16,
+     "col": "feeling",
+     "x": 0.71122,
+     "y": 0.92192,
+     "w": 0.24636,
+     "h": 0.02284
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "src": "p05.webp",
+   "small": "p05-s.webp",
+   "verso": "v05.webp",
+   "text": "",
+   "fields": []
+  },
+  {
+   "n": 6,
+   "src": "p06.webp",
+   "small": "p06-s.webp",
+   "verso": "v06.webp",
+   "text": "Prepare Your Data Drawing 1. Place a blank sheet of A4 paper horizontally in front of you. 2. Using a black pen, draw a cross in the middle of the paper. 3. Add two more diagonal lines. 4. Add two more diagonal lines. 5. And two more diagonal lines, giving you a 16 pointed star. 6. Draw a lighter, longer line, radiating out from each of the 16 points. Use a pencil or make dashes with your pen.",
+   "fields": []
+  },
+  {
+   "n": 7,
+   "src": "p07.webp",
+   "small": "p07-s.webp",
+   "verso": "v07.webp",
+   "text": "Draw Your Data Each dotted line represents one of your moments of people- pleasing. Using your data collection table, draw your reasons for each moment of people-pleasing on each dotted line. 2. The colour of each shape = your feelings about each moment of people-pleasing. Choose any six colours. = happy = angry = surprised = disgusted = fearful = sad 1. Each flower shape = a reason for people-pleasing. = I didn\u2019t want the other person to feel bad / their needs felt more important than mine = I felt pressured / obligated / afraid = I felt shameful / self-conscious / undeserving = I didn\u2019t know what I wanted instead or how to ask = I wanted to feel validated / connected / loved = I wanted to get something in exchange = _____________________________ Create your own symbol here if you have another people-pleasing reason.",
+   "fields": []
+  },
+  {
+   "n": 8,
+   "src": "p08.webp",
+   "small": "p08-s.webp",
+   "verso": "v08.webp",
+   "text": "",
+   "fields": [],
+   "blank": true
+  },
+  {
+   "n": 9,
+   "src": "p09.webp",
+   "small": "p09-s.webp",
+   "verso": "v09.webp",
+   "text": "Draw Your Data Online Your sheet of paper is ready. The star is drawn, with its sixteen dotted lines. Each dotted line represents one of your moments of people-pleasing. Pick a flower shape from the drawing pad. Each shape = a reason for people-pleasing. Pick a colour. Each colour = your feelings about that moment. Place the shape on a dotted line. Click the line, or drag the shape on to it. Use one line for each moment. If a moment had two reasons, add a second shape to its line. Drag a shape to move it. Click a shape to take it off again. When your drawing is finished, download it to keep. Your drawing stays on this device for seven days. Then it is erased. Nobody else can see it. If you would rather draw on paper, follow the two pages before this one.",
+   "fields": [],
+   "pad": {
+    "centre": [
+     0.63,
+     0.35882
+    ],
+    "starHalf": 0.041818,
+    "rayInner": 0.055455,
+    "rayOuter": 0.202727,
+    "glyphScale": 0.001409,
+    "stroke": 2.1,
+    "glyphs": [
+     {
+      "name": "open triangle",
+      "text": "I didn\u2019t want the other person to feel bad / their needs felt more important than mine",
+      "parts": [
+       {
+        "d": "M0 0H9M9 0L21 -8L21 8Z",
+        "fill": false
+       }
+      ]
+     },
+     {
+      "name": "filled triangle",
+      "text": "I felt pressured / obligated / afraid",
+      "parts": [
+       {
+        "d": "M0 0H9M9 0L21 -8L21 8Z",
+        "fill": true
+       }
+      ]
+     },
+     {
+      "name": "small sprig",
+      "text": "I felt shameful / self-conscious / undeserving",
+      "parts": [
+       {
+        "d": "M0 0H12M12 0L19 -5.5M12 0L20.5 0M12 0L19 5.5",
+        "fill": false
+       }
+      ]
+     },
+     {
+      "name": "large sprig",
+      "text": "I didn\u2019t know what I wanted instead or how to ask",
+      "parts": [
+       {
+        "d": "M0 0H8M8 0L21 -11M8 0L24 -5.5M8 0L25 0M8 0L24 5.5M8 0L21 11",
+        "fill": false
+       }
+      ]
+     },
+     {
+      "name": "two buds",
+      "text": "I wanted to feel validated / connected / loved",
+      "parts": [
+       {
+        "d": "M0 0H9M9 0L16.5 -6M9 0L16.5 6",
+        "fill": false
+       },
+       {
+        "d": "M21.2 -8a3 3 0 1 0 -6 0a3 3 0 1 0 6 0ZM21.2 8a3 3 0 1 0 -6 0a3 3 0 1 0 6 0Z",
+        "fill": true
+       }
+      ]
+     },
+     {
+      "name": "branching twig",
+      "text": "I wanted to get something in exchange",
+      "parts": [
+       {
+        "d": "M0 0H9M9 0L17 -6M9 0L17 6M17 -6L21 -10.5M17 -6L22.5 -5M17 6L21 10.5M17 6L22.5 5",
+        "fill": false
+       }
+      ]
+     }
+    ],
+    "own": {
+     "name": "your own symbol",
+     "text": "Create your own symbol here if you have another people-pleasing reason. Draw it on the paper."
+    },
+    "feelings": [
+     {
+      "name": "happy",
+      "colour": "#c9502c",
+      "scribble": "M10 17.822753840126097L14 55.002858305349946L18 17.761570502072573L21 54.40051366202533L25 15.61478312406689L28 61.39221373386681L32 20.067385545000434L35 59.8279772605747L39 21.67275235336274L42 54.37732867337763L46 15.623247109353542L49 60.204301146790385L53 12.31863131094724L56 55.71482734568417L60 20.595148408785462L63 55.41265068016946L67 14.827441073022783L70 60.97020238079131L74 19.50803804025054L77 61.50370220653713L81 19.254849993623793L84 55.23705309815705L88 16.6209420543164L91 58.7469125892967L95 17.707803587429225L98 57.30163628794253L102 14.538414150476456L105 58.93960124067962L109 16.554607537575066L112 54.377729492262006L116 19.589563997462392L119 55.09884465299547L123 12.355713828466833L126 59.53680678643286L130 16.00591367855668"
+     },
+     {
+      "name": "angry",
+      "colour": "#8a1f1b",
+      "scribble": "M10 19.495887572411448L14 56.23716800287366L18 21.948158825282007L21 55.14346580952406L25 13.64392727194354L28 54.322409238666296L32 17.158168498892337L35 56.225038796663284L39 15.239449670072645L42 59.858205918222666L46 17.118216706905514L49 55.61979330331087L53 17.420921638142318L56 55.56032685562968L60 18.18488847510889L63 57.079768285155296L67 13.491739877965301L70 54.544839937239885L74 18.98134750360623L77 61.85129591077566L81 12.268034550826997L84 56.05711602792144L88 15.681149643380195L91 60.37666171789169L95 15.41814681654796L98 56.55239537730813L102 21.75494699785486L105 58.40982726961374L109 19.030621997546405L112 60.752916526049376L116 12.3363326494582L119 59.17121531069279L123 15.8169683679007L126 55.30660771206021L130 15.863076011184603"
+     },
+     {
+      "name": "surprised",
+      "colour": "#e98aa0",
+      "scribble": "M10 21.37491806782782L14 57.884345253929496L18 21.590425970964134L21 58.91999904252589L25 21.118505232036114L28 55.82562771253288L32 18.070934464223683L35 57.63979332335293L39 13.087622279301286L42 59.468106960877776L46 15.284498578868806L49 55.8861370626837L53 17.228509213775396L56 59.327791376039386L60 16.785932176746428L63 58.8937428612262L67 21.030782906338573L70 59.02228235267103L74 17.527029405348003L77 54.785293290391564L81 19.753416001796722L84 59.704856334254146L88 19.347897705622017L91 55.43130417354405L95 16.335015239194036L98 56.88135934434831L102 12.688993944786489L105 54.00530036725104L109 12.602927897125483L112 54.73491401784122L116 17.805113674141467L119 61.35930404253304L123 16.312426364049315L126 57.08343913219869L130 21.26258351188153"
+     },
+     {
+      "name": "disgusted",
+      "colour": "#f08a1f",
+      "scribble": "M10 18.508476599585265L14 61.237776666879654L18 19.61872704839334L21 57.20072532072663L25 13.50378285208717L28 59.21004009991884L32 16.857326492201537L35 56.992089193314314L39 13.441306613851339L42 56.601680502295494L46 17.158283987548202L49 58.012042719870806L53 16.121045919600874L56 59.05600269883871L60 17.976035359781235L63 56.09433567151427L67 16.965213846880943L70 57.95132738351822L74 18.376993057783693L77 59.384149704128504L81 19.093510350678116L84 60.14171377569437L88 19.513789318036288L91 56.02022726461291L95 12.845216989982873L98 59.73674477636814L102 18.23428495367989L105 58.41856299713254L109 15.076682279352099L112 59.54537462443113L116 12.731593768578023L119 60.78265764936805L123 13.390447665471584L126 59.80883905291557L130 21.64137259637937"
+     },
+     {
+      "name": "fearful",
+      "colour": "#3d9db4",
+      "scribble": "M10 20.849000859074295L14 54.76181130297482L18 21.80953493155539L21 60.794101571664214L25 14.258897698484361L28 57.24179952777922L32 14.809400614351034L35 61.93462590686977L39 13.345220231451094L42 58.05314868874848L46 13.512103555724025L49 59.22541700862348L53 20.91852847766131L56 58.779967138543725L60 12.86228534579277L63 60.300708351656795L67 12.571981635876L70 54.07450898177922L74 21.93929979391396L77 58.28011549077928L81 13.407291456125677L84 57.33734985627234L88 12.197569373995066L91 55.218343092128634L95 17.52996149752289L98 55.2178752142936L102 14.037019794806838L105 56.187704464420676L109 15.327729511074722L112 55.06008110381663L116 18.73484269529581L119 59.11845359019935L123 16.81346294749528L126 55.418687449768186L130 15.269836464896798"
+     },
+     {
+      "name": "sad",
+      "colour": "#d9a31a",
+      "scribble": "M10 20.141447242815048L14 61.85100607201457L18 19.21320479409769L21 55.65646015107632L25 18.52689261129126L28 60.62759144976735L32 13.933084728661925L35 54.174924574792385L39 12.27050009695813L42 59.22765516862273L46 17.760119420010597L49 58.11061829328537L53 18.003968266304582L56 60.1113202907145L60 21.11930667469278L63 59.04269818216562L67 15.850266269873828L70 59.458833169192076L74 19.711866528261453L77 59.59490729868412L81 13.199857459869236L84 58.07925485447049L88 21.468976596836L91 54.504422537982464L95 14.266973804216832L98 59.54571500048041L102 20.937148053664714L105 60.97976478934288L109 15.593155925627798L112 54.18222827091813L116 18.75149223068729L119 61.97277159243822L123 21.40430876566097L126 61.52707324549556L130 16.353127845097333"
+     }
+    ],
+    "at": {
+     "paper": [
+      0.31364,
+      0.06941,
+      0.63273,
+      0.57882
+     ],
+     "tray": [
+      0.31364,
+      0.67059,
+      0.63273,
+      0.26471
+     ],
+     "act:undo": [
+      0.68226,
+      0.66118,
+      0.06489,
+      0.03765
+     ],
+     "act:clear": [
+      0.75533,
+      0.66118,
+      0.09222,
+      0.03765
+     ],
+     "act:save": [
+      0.85573,
+      0.66118,
+      0.08972,
+      0.03765
+     ],
+     "glyph:0": [
+      0.31364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "glyph:1": [
+      0.38364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "glyph:2": [
+      0.45364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "glyph:3": [
+      0.52364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "glyph:4": [
+      0.59364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "glyph:5": [
+      0.66364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "own": [
+      0.73364,
+      0.72471,
+      0.06,
+      0.07765
+     ],
+     "caption": [
+      0.31364,
+      0.80588,
+      0.63273,
+      0.02471
+     ],
+     "feel:0": [
+      0.31364,
+      0.86,
+      0.08455,
+      0.07059
+     ],
+     "patch:0": [
+      0.32591,
+      0.86,
+      0.06,
+      0.04118
+     ],
+     "feel:1": [
+      0.40364,
+      0.86,
+      0.08455,
+      0.07059
+     ],
+     "patch:1": [
+      0.41591,
+      0.86,
+      0.06,
+      0.04118
+     ],
+     "feel:2": [
+      0.49364,
+      0.86,
+      0.08455,
+      0.07059
+     ],
+     "patch:2": [
+      0.50591,
+      0.86,
+      0.06,
+      0.04118
+     ],
+     "feel:3": [
+      0.58364,
+      0.86,
+      0.08455,
+      0.07059
+     ],
+     "patch:3": [
+      0.59591,
+      0.86,
+      0.06,
+      0.04118
+     ],
+     "feel:4": [
+      0.67364,
+      0.86,
+      0.08455,
+      0.07059
+     ],
+     "patch:4": [
+      0.68591,
+      0.86,
+      0.06,
+      0.04118
+     ],
+     "feel:5": [
+      0.76364,
+      0.86,
+      0.08455,
+      0.07059
+     ],
+     "patch:5": [
+      0.77591,
+      0.86,
+      0.06,
+      0.04118
+     ],
+     "recolour": [
+      0.85364,
+      0.86,
+      0.08455,
+      0.07059
+     ]
+    },
+    "paperColour": "#e5d2b8"
+   }
+  }
+ ]
+}

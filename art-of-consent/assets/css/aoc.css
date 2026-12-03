@@ -1,0 +1,1268 @@
+/*!
+ * The Art of Consent - custom styles
+ * Every rule is prefixed .aoc- so nothing here can leak into the rest of a
+ * Squarespace site, and nothing in the site theme needs to be overridden.
+ *
+ * Contents
+ *   1. Tokens (colours, type, motion)
+ *   2. Shared pieces (screen-reader text, buttons, dialogs)
+ *   3. Book
+ *   4. Workbook (write + draw on the pages)
+ *   5. Tile page
+ *   6. Survey + payment sheets
+ *   7. Homepage
+ *   8. Letterbox
+ */
+
+/* ==========================================================================
+   1. Tokens
+   The palette is lifted from the project's own artwork: the black, cream and
+   blue playing cards, the parchment pages, the red / gold / violet inks.
+   ========================================================================== */
+:root {
+  --aoc-ink: #100e0c;
+  --aoc-ink-2: #1b1714;
+  --aoc-ink-3: #2a231d;
+  --aoc-paper: #efe4cf;
+  --aoc-paper-2: #e2d3b6;
+  --aoc-cream: #f6eedd;
+  --aoc-blue: #a9d0d1;
+  --aoc-red: #b5352b;
+  --aoc-gold: #e0b03a;
+  --aoc-violet: #4541b3;
+  --aoc-pink: #e6cdd3;                 /* the accent already used across thedishcollective.com */
+  --aoc-desk: #2b1d13;
+
+  --aoc-serif: 'Instrument Serif', 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --aoc-sans: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --aoc-hand: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive;
+
+  --aoc-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --aoc-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --aoc-focus: 2px solid var(--aoc-gold);
+
+  /* the desk photograph, relative to this file (one place to change if the stylesheet moves) */
+  --aoc-desk-img: url('../img/desk/desk.webp');
+
+  /* stacking order, in one place */
+  --aoc-z-stage: 1;
+  --aoc-z-content: 2;
+  --aoc-z-nav: 40;
+  --aoc-z-book: 60;
+  --aoc-z-dialog: 80;
+}
+
+/* ==========================================================================
+   2. Shared pieces
+   ========================================================================== */
+.aoc-sr {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.aoc-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-height: 48px; padding: 0.7em 1.5em;
+  font: 500 1rem/1.2 var(--aoc-sans); letter-spacing: 0.01em;
+  color: var(--aoc-ink); background: var(--aoc-cream);
+  border: 1px solid var(--aoc-ink); border-radius: 999px;
+  cursor: pointer; text-decoration: none;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+.aoc-btn:hover { background: var(--aoc-ink); color: var(--aoc-cream); }
+.aoc-btn:focus-visible { outline: var(--aoc-focus); outline-offset: 3px; }
+.aoc-btn[disabled] { opacity: 0.45; cursor: default; pointer-events: none; }
+.aoc-btn--dark { color: var(--aoc-cream); background: var(--aoc-ink); border-color: var(--aoc-cream); }
+.aoc-btn--dark:hover { background: var(--aoc-cream); color: var(--aoc-ink); }
+.aoc-btn--quiet { background: transparent; border-color: currentColor; color: inherit; }
+.aoc-btn--quiet:hover { background: currentColor; }
+.aoc-btn--quiet:hover > * { mix-blend-mode: difference; }
+
+.aoc-link {
+  color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
+}
+.aoc-link:hover { text-decoration-thickness: 2px; }
+.aoc-link:focus-visible { outline: var(--aoc-focus); outline-offset: 3px; }
+
+/* --------------------------------------------------------------------------
+   Fitting inside a Squarespace page
+   A site theme styles every heading, paragraph and link. These rules stop
+   that theme reaching into the custom pieces, and let the full-width scenes
+   use the whole window. They do nothing in the local demo.
+   -------------------------------------------------------------------------- */
+/* :where() keeps these as weak as a plain "h2 { }" rule: strong enough to undo a
+   theme's own element styles (they come later in the page), never stronger
+   than any class rule in this file. */
+:where(.aoc-home, .aoc-tiles, .aoc-letterbox, .aoc-book, .aoc-sheet, .aoc-nudge) :is(h1, h2, h3, p, li, legend, label) {
+  color: inherit; text-transform: none; letter-spacing: normal; text-align: inherit;
+}
+:where(.aoc-home, .aoc-letterbox, .aoc-sheet) a:not([class]) { color: inherit; }
+
+/* a section that holds one of the full-width scenes gives up its own padding and gutters */
+.page-section:has([data-aoc='home']),
+.page-section:has([data-aoc='letterbox']),
+.page-section:has([data-aoc='book']) { padding: 0 !important; min-height: 0 !important; }
+.page-section:has([data-aoc='home']) > .content-wrapper,
+.page-section:has([data-aoc='letterbox']) > .content-wrapper,
+.page-section:has([data-aoc='book']) > .content-wrapper { padding: 0 !important; max-width: none !important; width: 100% !important; display: block !important; }
+.page-section:has([data-aoc='home']) .fluid-engine,
+.page-section:has([data-aoc='letterbox']) .fluid-engine,
+.page-section:has([data-aoc='book']) .fluid-engine { display: block !important; }
+.sqs-block:has([data-aoc='home']),
+.sqs-block:has([data-aoc='letterbox']),
+.sqs-block:has([data-aoc='book']) { padding: 0 !important; }
+/* "sticky" scenes need every wrapper above them to let the page scroll normally
+   (the tile page has one too: the film behind the desk rides down the page with the window) */
+body:has([data-aoc='home']), body:has([data-aoc='home']) #siteWrapper,
+body:has([data-aoc='tiles']), body:has([data-aoc='tiles']) #siteWrapper,
+body:has([data-aoc='letterbox']), body:has([data-aoc='letterbox']) #siteWrapper { overflow: visible !important; overflow-x: clip !important; }
+/* the standalone book fills the window */
+.aoc-book[data-aoc='book'] { display: block; height: 100vh; height: 100svh; }
+/* the tiles lie on the desk: the section that holds them is given the desk as its background */
+.page-section:has([data-aoc='tiles']) {
+  background-color: #1d130b !important;
+  background-image: radial-gradient(ellipse 100% 100% at 50% 40%, rgba(14, 9, 5, 0.3), rgba(8, 5, 3, 0.82)), var(--aoc-desk-img) !important;
+  background-size: auto, max(1400px, 100vw) auto !important; background-position: center !important;
+}
+.page-section:has([data-aoc='tiles']) .section-background { display: none !important; }
+
+/* ==========================================================================
+   3. Book
+   ========================================================================== */
+.aoc-book {
+  position: relative;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #140e09;
+  color: var(--aoc-cream);
+  font-family: var(--aoc-sans);
+  -webkit-user-select: none; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  outline: none;
+}
+.aoc-book *, .aoc-book *::before, .aoc-book *::after { box-sizing: border-box; }
+
+.aoc-book__stage {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+  /* one finger: up and down scrolls the web page, sideways turns the book's page.
+     two fingers: zoom in, as on any picture (the page is small on a phone). */
+  touch-action: pan-y pinch-zoom;
+}
+/* zoomed in: one finger moves around the page instead of turning it */
+.aoc-book.is-zoomed .aoc-book__stage { touch-action: manipulation; }
+.aoc-book.is-ready .aoc-book__stage { opacity: 1; }
+.aoc-book__stage.is-dipping { animation: aoc-dip 0.26s ease; }
+@keyframes aoc-dip { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+
+.aoc-book.is-loading::after {
+  content: 'Opening the book\2026';
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font: italic 1.25rem var(--aoc-serif); color: var(--aoc-paper); opacity: 0.8;
+}
+
+.aoc-book__vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 80% 84% at 50% 46%, transparent 58%, rgba(8, 5, 3, 0.42) 100%);
+}
+
+/* the rectangle of the page on screen: the write-on layer is mounted here */
+.aoc-book__overlay { position: absolute; pointer-events: none; }
+
+/* invisible buttons that sit exactly on the bottom corners of the page */
+.aoc-book__corner {
+  position: absolute;
+  margin: 0; padding: 0; border: 0; border-radius: 6px;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+}
+.aoc-book__corner.is-held { cursor: grabbing; }
+.aoc-book__corner.is-off { cursor: default; pointer-events: none; }   /* nothing to turn: let clicks through to the page */
+.aoc-book__corner:focus-visible { outline: var(--aoc-focus); outline-offset: -8px; }
+
+.aoc-book__top {
+  position: absolute; left: 0; right: 0; top: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 4px clamp(10px, 1.6vw, 26px);
+  pointer-events: none;
+}
+.aoc-book__top[hidden] { display: none; }
+.aoc-book__top > * { pointer-events: auto; }
+.aoc-book__title {
+  margin: 0;
+  font: 400 clamp(1.05rem, 1.5vw, 1.45rem)/1.2 var(--aoc-serif);
+  letter-spacing: 0.005em;
+  color: var(--aoc-cream);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.aoc-book__tools { display: flex; gap: 2px; flex: none; }
+.aoc-book__lead { display: flex; align-items: center; gap: clamp(4px, 1vw, 14px); min-width: 0; }
+.aoc-book__home {
+  flex: none; display: inline-flex; align-items: center; gap: 0.5em;
+  min-height: 44px; padding: 0 0.9em 0 0.6em;
+  font: 500 0.8rem/1 var(--aoc-sans); letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--aoc-cream); text-decoration: none;
+  border: 1px solid rgba(246, 238, 221, 0.35); border-radius: 999px;
+  opacity: 0.9; transition: opacity 0.2s, background-color 0.2s;
+}
+.aoc-book__home svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.aoc-book__home:hover { opacity: 1; background: rgba(246, 238, 221, 0.12); }
+.aoc-book__home:focus-visible { outline: var(--aoc-focus); outline-offset: 2px; opacity: 1; }
+@media (max-width: 480px) { .aoc-book__home span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .aoc-book__home { padding: 0 0.75em; } }
+
+.aoc-book__tool,
+.aoc-book__step {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  margin: 0; padding: 0; border: 0; border-radius: 50%;
+  background: none; color: var(--aoc-cream);
+  cursor: pointer; opacity: 0.8;
+  transition: opacity 0.2s, background-color 0.2s;
+}
+.aoc-book__tool[hidden] { display: none; }
+.aoc-book__tool--close {
+  width: auto; gap: 0.45em; padding: 0 0.95em 0 0.8em; margin-left: 6px;
+  display: inline-flex; align-items: center;
+  font: 500 0.8rem/1 var(--aoc-sans); letter-spacing: 0.13em; text-transform: uppercase;
+  border: 1px solid rgba(246, 238, 221, 0.35); border-radius: 999px; opacity: 0.92;
+}
+.aoc-book__tool--close svg { width: 18px; height: 18px; }
+@media (max-width: 480px) { .aoc-book__tool--close span { display: none; } .aoc-book__tool--close { width: 44px; padding: 0; justify-content: center; } }
+.aoc-book__tool svg,
+.aoc-book__step svg {
+  width: 22px; height: 22px;
+  fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
+}
+.aoc-book__tool:hover,
+.aoc-book__step:hover { opacity: 1; background: rgba(246, 238, 221, 0.12); }
+.aoc-book__tool:focus-visible,
+.aoc-book__step:focus-visible { outline: var(--aoc-focus); outline-offset: 2px; opacity: 1; }
+.aoc-book__step[disabled] { opacity: 0.25; cursor: default; background: none; }
+
+.aoc-book__bar {
+  position: absolute; left: 50%; bottom: clamp(2px, 1vh, 12px);
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px;
+}
+.aoc-book__count {
+  margin: 0; min-width: 8.5em;
+  text-align: center;
+  font: italic 400 1.12rem/1 var(--aoc-serif);
+  color: var(--aoc-cream);
+  font-variant-numeric: tabular-nums;
+}
+
+.aoc-book__hint {
+  position: absolute; right: clamp(12px, 1.8vw, 28px); bottom: clamp(14px, 2.4vh, 26px);
+  margin: 0; max-width: 15em;
+  font: 400 0.82rem/1.4 var(--aoc-sans);
+  color: var(--aoc-paper); text-align: right;
+  opacity: 0.8;
+  transition: opacity 0.7s;
+  pointer-events: none;
+}
+.aoc-book__hint[hidden] { display: none; }
+.aoc-book.is-last .aoc-book__hint,
+.aoc-book.is-used .aoc-book__hint,
+.aoc-book.is-loading .aoc-book__hint { opacity: 0; }
+@media (max-width: 820px) { .aoc-book__hint { display: none; } }
+
+/* "read this page as text" */
+.aoc-book__text {
+  position: absolute; inset: 0; z-index: 5;
+  overflow: auto;
+  padding: clamp(28px, 7vw, 88px) clamp(20px, 6vw, 80px);
+  background: var(--aoc-paper); color: var(--aoc-ink);
+  -webkit-user-select: text; user-select: text;
+}
+.aoc-book__text[hidden] { display: none; }
+.aoc-book__text-inner { max-width: 66ch; margin: 0 auto; font: 400 1.06rem/1.65 var(--aoc-sans); }
+.aoc-book__text-inner article + article { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(16, 14, 12, 0.25); }
+.aoc-book__text-inner h2 { margin: 0 0 1rem; font: 400 clamp(1.8rem, 4vw, 2.6rem)/1.1 var(--aoc-serif); }
+.aoc-book__text-inner p, .aoc-book__text-inner ul, .aoc-book__text-inner ol { margin: 0 0 1em; }
+.aoc-book__text-inner li { margin-bottom: 0.35em; }
+.aoc-book__text-kicker { font: 500 0.78rem/1 var(--aoc-sans); letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.88; }
+.aoc-book__text-close {
+  display: block; margin: 2.5rem auto 0;
+  min-height: 48px; padding: 0.7em 1.6em;
+  font: 500 1rem var(--aoc-sans);
+  color: var(--aoc-cream); background: var(--aoc-ink);
+  border: 0; border-radius: 999px; cursor: pointer;
+}
+.aoc-book__text-close:focus-visible { outline: var(--aoc-focus); outline-offset: 3px; }
+
+/* plain viewer, used only where WebGL is not available */
+.aoc-book.is-flat { background: radial-gradient(ellipse at 50% 40%, #4a3524, #1c120b 80%); }
+.aoc-book.is-flat .aoc-book__stage { display: none; }
+.aoc-book__flat {
+  position: absolute;
+  background: var(--aoc-paper);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+.aoc-book__flat[hidden] { display: none; }
+.aoc-book__flat-img { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.4s ease; }
+.aoc-book__flat-img.is-in { opacity: 1; }
+
+/* on a phone held upright the page is small: say that it can be zoomed.
+   It sits clear of the messages that drop in at the top of the screen. */
+.aoc-book__rotate {
+  display: none;
+  position: absolute; left: 50%; top: clamp(96px, 14vh, 130px); transform: translateX(-50%);
+  margin: 0; padding: 0.5em 1em; width: max-content; max-width: 90%;
+  font: 400 0.85rem/1.3 var(--aoc-sans); color: var(--aoc-paper); text-align: center;
+  background: rgba(16, 14, 12, 0.6); border-radius: 999px;
+  pointer-events: none;
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  .aoc-book__rotate { display: block; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aoc-book__stage, .aoc-book__flat-img, .aoc-book__hint { transition: none; }
+  .aoc-book__stage.is-dipping { animation: none; }
+}
+
+/* ==========================================================================
+   4. Workbook: writing and drawing on the pages
+   ========================================================================== */
+.aoc-wb { position: absolute; inset: 0; pointer-events: none; }
+.aoc-wb[hidden] { display: none; }
+.aoc-wb__ink {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  mix-blend-mode: multiply;                 /* ink soaks into the paper */
+  pointer-events: none; touch-action: none;
+}
+.aoc-wb[data-tool='draw'] .aoc-wb__ink { pointer-events: auto; cursor: crosshair; }
+.aoc-wb[data-tool='write'] .aoc-wb__ink { pointer-events: auto; cursor: text; }
+.aoc-wb[data-tool='erase'] .aoc-wb__ink { pointer-events: auto; cursor: cell; }
+.aoc-wb__fields, .aoc-wb__notes { position: absolute; inset: 0; pointer-events: none; }
+
+.aoc-wb__field {
+  position: absolute; margin: 0; padding: 0 0.4em; border: 0; border-radius: 2px;
+  background: transparent; color: #1f2747;
+  font-family: var(--aoc-hand); font-weight: 500; line-height: 1;
+  pointer-events: auto;
+  -webkit-user-select: text; user-select: text;
+  transition: background-color 0.15s;
+}
+.aoc-wb__field:hover { background: rgba(224, 176, 58, 0.16); }
+.aoc-wb__field:focus { outline: 2px solid var(--aoc-violet); outline-offset: -1px; background: rgba(255, 251, 238, 0.7); }
+/* while drawing or rubbing out, the pen passes straight over the table cells */
+.aoc-wb[data-tool='draw'] .aoc-wb__field,
+.aoc-wb[data-tool='erase'] .aoc-wb__field { pointer-events: none; }
+
+.aoc-wb__note {
+  position: absolute; margin: 0; padding: 0 0.15em; min-width: 4ch; max-width: 60%;
+  border: 0; border-radius: 2px; background: transparent; resize: none; overflow: hidden;
+  font: 500 calc(var(--page-h) * 0.03) / 1.12 var(--aoc-hand);
+  pointer-events: auto;
+  -webkit-user-select: text; user-select: text;
+}
+.aoc-wb__note:focus { outline: 1.5px dashed var(--aoc-violet); outline-offset: 2px; background: rgba(255, 251, 238, 0.55); }
+.aoc-wb[data-tool='draw'] .aoc-wb__note { pointer-events: none; }
+.aoc-wb[data-tool='erase'] .aoc-wb__note { cursor: cell; }
+
+/* the tools: a slim tin of pencils under the page */
+.aoc-wb-bar {
+  position: absolute; left: 50%; bottom: calc(clamp(2px, 1vh, 12px) + 50px);
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px 10px;
+  max-width: calc(100% - 16px); padding: 4px 10px;
+  overflow-x: auto; scrollbar-width: thin;
+  background: rgba(18, 14, 11, 0.86);
+  border: 1px solid rgba(246, 238, 221, 0.2); border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.aoc-wb-bar[hidden] { display: none; }
+.aoc-wb-bar__group { display: flex; align-items: center; gap: 1px; flex: none; }
+.aoc-wb-bar__group + .aoc-wb-bar__group { padding-left: 10px; border-left: 1px solid rgba(246, 238, 221, 0.18); }
+.aoc-wb-bar__btn {
+  position: relative; flex: none;
+  width: 44px; height: 44px; display: grid; place-items: center; margin: 0; padding: 0;
+  color: var(--aoc-cream); background: none; border: 0; border-radius: 10px; cursor: pointer;
+  transition: background-color 0.15s;
+}
+.aoc-wb-bar__btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.aoc-wb-bar__btn:hover { background: rgba(246, 238, 221, 0.12); }
+.aoc-wb-bar__btn[aria-pressed='true'] { background: var(--aoc-cream); color: var(--aoc-ink); }
+.aoc-wb-bar__btn:focus-visible,
+.aoc-wb-bar__swatch--own:focus-within { outline: var(--aoc-focus); outline-offset: 1px; }
+
+.aoc-wb-bar__swatch { width: 36px; }
+.aoc-wb-bar__swatch::before {
+  content: ''; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c, #7a3fa0);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+  transition: transform 0.15s;
+}
+.aoc-wb-bar__swatch[aria-pressed='true'],
+.aoc-wb-bar__swatch--own.is-on { background: none; }
+.aoc-wb-bar__swatch[aria-pressed='true']::before,
+.aoc-wb-bar__swatch--own.is-on::before { transform: scale(1.18); box-shadow: 0 0 0 2px #140e09, 0 0 0 4px var(--aoc-cream); }
+.aoc-wb-bar__swatch--own::before {
+  background: conic-gradient(#b5352b, #e0b03a, #5aa469, #3b97ad, #4541b3, #b04a9a, #b5352b);
+}
+.aoc-wb-bar__swatch--own.is-on::before { background: var(--c); }
+.aoc-wb-bar__swatch--own input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+
+.aoc-wb-bar__width span { display: block; width: 22px; height: var(--w); border-radius: 99px; background: currentColor; }
+
+.aoc-wb-bar__keep {
+  flex: none; margin: 0; padding-left: 12px; border-left: 1px solid rgba(246, 238, 221, 0.18);
+  font: 400 0.78rem/1.3 var(--aoc-sans); color: rgba(246, 238, 221, 0.82); white-space: nowrap;
+}
+.aoc-wb-bar__erase {
+  min-height: 44px; padding: 0 0.2em; background: none; border: 0; cursor: pointer;
+  font: inherit; color: var(--aoc-cream); text-decoration: underline; text-underline-offset: 0.22em;
+}
+.aoc-wb-bar__erase[hidden] { display: none; }
+.aoc-wb-bar__erase:focus-visible { outline: var(--aoc-focus); outline-offset: 2px; }
+
+/* ---- the drawing pad: flower shapes and colours to place on the sheet -----------
+   The pad itself is printed on the page (tools/pages/draw-online.html). These
+   rules style the clear buttons that sit exactly over it, and the shapes placed. */
+.aoc-pad { position: absolute; inset: 0; pointer-events: none; font-family: 'Gill Sans MT', 'Gill Sans', var(--aoc-sans); }
+.aoc-pad > * { position: absolute; }
+.aoc-pad__paper { pointer-events: auto; cursor: crosshair; border-radius: 2px; outline: none; touch-action: manipulation; }
+.aoc-pad__paper.is-pen { pointer-events: none; }            /* drawing your own symbol: the pen takes over */
+.aoc-pad__paper:focus-visible { outline: 2px solid var(--aoc-violet); outline-offset: 4px; }
+.aoc-pad__marks {
+  left: 0; top: 0; width: 100%; height: 100%; overflow: visible;
+  pointer-events: none; mix-blend-mode: multiply;           /* ink soaks into the paper */
+  touch-action: none;                                       /* a finger on a shape moves the shape, not the page. Set here
+                                                               because browsers ignore it on the shapes themselves. */
+}
+.aoc-pad__mark { pointer-events: auto; cursor: grab; transition: opacity 0.15s; }
+@media (hover: hover) { .aoc-pad__mark:hover { opacity: 0.7; } }   /* only where there is a pointer to hover with */
+.aoc-pad__mark.is-held { cursor: grabbing; opacity: 1; }
+.aoc-pad__preview { opacity: 0.4; pointer-events: none; }
+.aoc-pad__ray { stroke-width: 10; stroke-linecap: round; opacity: 0.16; pointer-events: none; }
+.aoc-pad__cursor { display: none; fill: none; stroke: var(--aoc-violet); stroke-width: 5; stroke-dasharray: 11 9; }
+.aoc-pad__paper:focus-visible ~ .aoc-pad__marks .aoc-pad__cursor { display: block; }
+
+.aoc-pad__stamp, .aoc-pad__feel, .aoc-pad__act, .aoc-pad__recolour {
+  margin: 0; padding: 0; border: 0; background: none; color: inherit;
+  pointer-events: auto; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s, box-shadow 0.15s;
+}
+.aoc-pad__stamp { border-radius: 50%; touch-action: none; }
+/* hover shading only where there is a pointer to hover with: on a touch screen it would stay stuck on the last button pressed */
+@media (hover: hover) {
+  .aoc-pad__stamp:hover { background: rgba(16, 14, 12, 0.08); }
+  .aoc-pad__feel:hover, .aoc-pad__recolour:hover, .aoc-pad__act:hover { background: rgba(16, 14, 12, 0.07); }
+}
+.aoc-pad__stamp:active, .aoc-pad__feel:active, .aoc-pad__act:active { background: rgba(16, 14, 12, 0.1); }   /* every press is acknowledged */
+.aoc-pad__stamp[aria-pressed='true'] {
+  background: rgba(16, 14, 12, 0.07);
+  box-shadow: inset 0 0 0 calc(var(--page-h) * 0.0044) var(--aoc-ink);
+}
+.aoc-pad__feel { border-radius: calc(var(--page-h) * 0.012); }
+.aoc-pad__feel[aria-pressed='true'] { box-shadow: inset 0 0 0 calc(var(--page-h) * 0.0032) var(--aoc-ink); }
+.aoc-pad__act { border-radius: 999px; }
+/* each button is centred on its printed picture and is never smaller than a fingertip */
+.aoc-pad .is-centred { transform: translate(-50%, -50%); min-width: 44px; min-height: 44px; }
+/* an empty sheet says what to do */
+.aoc-pad.is-empty .aoc-pad__paper::after {
+  content: 'Pick a shape and a colour, then click a dotted line.';
+  position: absolute; left: 0; right: 0; bottom: 5%;
+  text-align: center; font-style: italic; font-size: calc(var(--page-h) * 0.0165); color: rgba(16, 14, 12, 0.88);
+  pointer-events: none;
+}
+/* on a phone the same tools sit in a strip of full-size buttons under the page */
+.aoc-pad-bar .aoc-wb-bar__btn svg { width: 26px; height: 26px; stroke-width: 2; }
+.aoc-pad-bar.is-raised { bottom: calc(clamp(2px, 1vh, 12px) + 108px); }
+/* held upright there is room under the page, so every tool shows at once, in rows:
+   shapes, colours, then undo / start again / download. Nothing is hidden off the side. */
+@media (orientation: portrait) {
+  .aoc-pad-bar { width: max-content; flex-wrap: wrap; justify-content: center; gap: 2px 10px; padding: 6px 8px; overflow: visible; }
+  .aoc-pad-bar .aoc-wb-bar__group + .aoc-wb-bar__group { padding-left: 0; border-left: 0; }
+}
+.aoc-pad__recolour { border-radius: calc(var(--page-h) * 0.012); overflow: hidden; }
+.aoc-pad__recolour input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.aoc-pad__stamp:focus-visible, .aoc-pad__feel:focus-visible, .aoc-pad__act:focus-visible,
+.aoc-pad__recolour:focus-within { outline: 2px solid var(--aoc-violet); outline-offset: 2px; }
+.aoc-pad__patch { overflow: visible; pointer-events: none; }
+.aoc-pad__caption {
+  margin: 0; display: flex; align-items: center;
+  font-style: italic; font-size: calc(var(--page-h) * 0.0152); line-height: 1.15; color: var(--aoc-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+}
+/* a shape being carried from the pad to the paper */
+.aoc-pad__ghost { position: absolute; left: 0; top: 0; z-index: 7; width: 58px; pointer-events: none; opacity: 0.9; }
+.aoc-pad__ghost[hidden] { display: none; }
+.aoc-pad__ghost svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* what is being typed, shown large at the top on small screens */
+.aoc-wb-mirror {
+  position: absolute; left: 50%; top: 8px; z-index: 6; transform: translateX(-50%);
+  display: flex; flex-direction: column; gap: 2px;
+  width: min(560px, calc(100% - 16px)); margin: 0; padding: 8px 14px;
+  background-color: var(--aoc-paper); background-image: var(--aoc-grain); color: var(--aoc-ink);
+  border-radius: 3px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+.aoc-wb-mirror[hidden] { display: none; }
+.aoc-wb-mirror__label { font: 500 0.72rem/1.2 var(--aoc-sans); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.88; }
+.aoc-wb-mirror__text { font: 500 1.6rem/1.15 var(--aoc-hand); color: #1f2747; overflow-wrap: anywhere; }
+
+/* A book opened from a tile covers the whole window, growing out of that tile. */
+.aoc-bookroom {
+  position: fixed; inset: 0; z-index: var(--aoc-z-book);
+  background: #140e09;
+  clip-path: circle(0px at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path 0.8s var(--aoc-ease-in-out);
+}
+.aoc-bookroom.is-open { clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 50%)); }
+.aoc-bookroom__stage { position: absolute; inset: 0; outline: none; }
+html.aoc-locked, html.aoc-locked body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .aoc-bookroom { clip-path: none; opacity: 0; transition: opacity 0.2s; }
+  .aoc-bookroom.is-open { clip-path: none; opacity: 1; }
+}
+
+/* ==========================================================================
+   5. Tile page
+   ========================================================================== */
+.aoc-tiles {
+  position: relative; z-index: 1; isolation: isolate;   /* the dimming veil and the tiles are ordered among themselves */
+  max-width: 1080px; margin: 0 auto;
+  padding: 0 clamp(10px, 3vw, 28px);
+  font-family: var(--aoc-sans);
+}
+.aoc-tiles *, .aoc-tiles *::before, .aoc-tiles *::after { box-sizing: border-box; }
+
+.aoc-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 3.6vw, 46px); }
+.aoc-row {
+  display: grid; grid-template-columns: clamp(26px, 6.5vw, 86px) minmax(0, 1fr);
+  align-items: center; gap: clamp(6px, 2vw, 26px);
+}
+.aoc-row__n {
+  margin: 0; text-align: right;
+  font: italic 400 clamp(2rem, 6.4vw, 5.2rem)/1 var(--aoc-serif);
+  color: var(--aoc-paper); opacity: 0.5;
+  transition: color 0.6s, opacity 0.6s;
+}
+.aoc-row.is-open .aoc-row__n { color: var(--aoc-gold); opacity: 1; }
+.aoc-row__tiles {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(8px, 2.4vw, 32px);
+}
+
+/* One tile. The numbers below are driven from aoc-tiles.js:
+   --flip 0..180 (degrees turned)   --lift 0..1 (raised off the table)
+   --lean (a little twist in the hand)   --rx / --ry (leaning towards the pointer)
+   --px / --py / --ps (a small tile held up nearer the eye) */
+.aoc-tile {
+  --flip: 0; --lift: 0; --lean: 0; --rx: 0; --ry: 0; --px: 0; --py: 0; --ps: 1; --mx: 50%; --my: 50%;
+  position: relative; z-index: 1;
+  aspect-ratio: 650 / 920;
+  perspective: 1100px;
+  container-type: inline-size;
+}
+.aoc-tile.is-picked { z-index: 31; }
+
+/* the shadow stays on the table while the card rises and turns above it */
+.aoc-tile::before {
+  content: '';
+  position: absolute; inset: 4% 3% 1%;
+  border-radius: 9%;
+  background: rgba(0, 0, 0, 0.6);
+  filter: blur(calc(5px + var(--lift) * 15px));
+  opacity: calc(0.75 - var(--lift) * 0.3);
+  transform:
+    translate(calc(var(--px) * 1px + var(--lift) * 9px), calc(var(--py) * 1px + 4px + var(--lift) * 24px))
+    scale(var(--ps));
+}
+
+.aoc-tile__card {
+  position: absolute; inset: 0;
+  transform-style: preserve-3d;
+  transform:
+    translate3d(calc(var(--px) * 1px), calc(var(--py) * 1px), calc(var(--lift) * 54px))
+    scale(calc(var(--ps) * (1 + var(--lift) * 0.035)))
+    rotateZ(calc(var(--lean) * 1deg))
+    rotateX(calc(var(--rx) * 1deg))
+    rotateY(calc((var(--ry) + var(--flip)) * 1deg));
+}
+.aoc-tile__front,
+.aoc-tile__back {
+  position: absolute; inset: 0;
+  border-radius: 6.4% / 4.5%;
+}
+/* Only the face that is towards the viewer is drawn. The swap happens in aoc-tiles.js at
+   the instant the card is edge-on. (The usual CSS way, backface-visibility, is not used:
+   Safari and Firefox each ignore it in some situations, and a tile would vanish.) */
+.aoc-tile__back { visibility: hidden; }
+.aoc-tile.is-back .aoc-tile__back { visibility: visible; }
+.aoc-tile.is-back .aoc-tile__front { visibility: hidden; }
+.aoc-tile__front {
+  display: block; margin: 0; padding: 0; border: 0; background: none;
+  cursor: pointer;
+}
+.aoc-tile__front img {
+  display: block; width: 100%; height: 100%;
+  -webkit-user-drag: none; user-select: none;
+}
+.aoc-tile__front:focus-visible { outline: var(--aoc-focus); outline-offset: 5px; }
+.aoc-tile__sheen {
+  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(circle at var(--mx) var(--my), rgba(255, 248, 230, 0.34), transparent 58%);
+  mix-blend-mode: soft-light;
+  opacity: 0; transition: opacity 0.35s;
+}
+.aoc-tile:hover .aoc-tile__sheen { opacity: 1; }
+
+.aoc-tile.is-turning .aoc-tile__back { transform: rotateY(180deg); }   /* only while the card is in the air */
+.aoc-tile__back {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqw;
+  padding: 15cqw 10cqw 12cqw;
+  text-align: center; cursor: pointer; overflow: hidden;
+  background-color: #141210; color: var(--aoc-cream);
+  background-image: var(--aoc-grain);
+}
+/* the other side of each card stock: black, cream and blue */
+.aoc-tile--art .aoc-tile__back,
+.aoc-tile--info .aoc-tile__back {
+  box-shadow: inset 0 0 0 3cqw #141210, inset 0 0 0 3.7cqw rgba(246, 238, 221, 0.8),
+    inset 0 0 0 4.6cqw #141210, inset 0 0 0 5cqw rgba(246, 238, 221, 0.45);
+}
+.aoc-tile--hand .aoc-tile__back {
+  background-color: #e8dec8; color: var(--aoc-ink);
+  box-shadow: inset 0 0 0 1px rgba(70, 48, 22, 0.3), inset 0 0 14cqw rgba(125, 92, 48, 0.3);
+}
+.aoc-tile--blue .aoc-tile__back {
+  background-color: #a8cfd0; color: #12262a;
+  box-shadow: inset 0 0 0 3cqw #a8cfd0, inset 0 0 0 3.6cqw rgba(251, 246, 232, 0.9), inset 0 0 14cqw rgba(38, 92, 98, 0.22);
+}
+.aoc-tile__kicker {
+  margin: 0;
+  font: 500 min(4.6cqw, 13px)/1.2 var(--aoc-sans); letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0.9;
+}
+/* sizes follow the width of the card itself (cqw), so a small card held up close reads the same as a large one */
+.aoc-tile__words { margin: 0; font: 400 min(9.4cqw, 27px)/1.12 var(--aoc-serif); text-wrap: balance; }
+.aoc-tile--art .aoc-tile__words { font-size: min(13.5cqw, 40px); font-style: italic; }
+.aoc-tile__note { margin: 0; font: 400 min(4.8cqw, 13.5px)/1.35 var(--aoc-sans); opacity: 0.92; text-wrap: balance; }
+.aoc-tile__note[hidden] { display: none; }
+.aoc-tile__act {
+  margin-top: 2cqw; padding: 3.4cqw 6cqw; min-height: min(44px, 21cqw);
+  font: 500 min(5.4cqw, 15px)/1.15 var(--aoc-sans);
+  color: inherit; background: transparent;
+  border: 1px solid currentColor; border-radius: 999px; cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.aoc-tile__act[hidden] { display: none; }
+.aoc-tile__act:hover { background: var(--aoc-cream); color: var(--aoc-ink); border-color: var(--aoc-cream); }
+.aoc-tile--hand .aoc-tile__act:hover,
+.aoc-tile--blue .aoc-tile__act:hover { background: var(--aoc-ink); color: var(--aoc-cream); border-color: var(--aoc-ink); }
+.aoc-tile__act.is-quiet { border-style: dashed; opacity: 0.85; }
+.aoc-tile__act:focus-visible,
+.aoc-tile__flipback:focus-visible { outline: var(--aoc-focus); outline-offset: 2px; }
+.aoc-tile__flipback {
+  position: absolute; right: 5.5cqw; top: 5.5cqw;
+  width: 15cqw; height: 15cqw;
+  display: grid; place-items: center; padding: 0;
+  color: inherit; background: none; border: 0; border-radius: 50%; cursor: pointer; opacity: 0.6;
+}
+.aoc-tile__flipback:hover { opacity: 1; }
+.aoc-tile__flipback svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+
+.aoc-tiles__veil {
+  position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 30;    /* sized by aoc-tiles.js when a tile is held up */
+  background: rgba(10, 7, 5, 0.78);
+  opacity: 0; pointer-events: none; transition: opacity 0.4s;
+}
+.aoc-tiles__veil.is-on { opacity: 1; pointer-events: auto; }
+
+/* fine paper grain, shared by tiles, sheets and letters */
+:root {
+  --aoc-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5  0 0 0 0 .42  0 0 0 0 .3  0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* a quiet invitation that slides up from the bottom edge */
+.aoc-nudge {
+  position: fixed; left: 50%; bottom: clamp(12px, 3vh, 30px); z-index: var(--aoc-z-nav);
+  transform: translate(-50%, 140%);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+  width: min(720px, calc(100vw - 24px)); padding: 16px 20px;
+  background-color: var(--aoc-paper); background-image: var(--aoc-grain); color: var(--aoc-ink);
+  border-radius: 3px; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  font: 400 1rem/1.4 var(--aoc-sans);
+  transition: transform 0.5s var(--aoc-ease);
+}
+.aoc-nudge.is-on { transform: translate(-50%, 0); }
+.aoc-nudge p { margin: 0; flex: 1 1 260px; }
+
+.aoc-toast {
+  position: fixed; left: 50%; top: clamp(12px, 3vh, 26px); z-index: calc(var(--aoc-z-dialog) + 1);
+  transform: translate(-50%, -160%);
+  max-width: min(560px, calc(100vw - 24px)); padding: 12px 20px;
+  background: var(--aoc-ink); color: var(--aoc-cream);
+  border: 1px solid rgba(246, 238, 221, 0.35); border-radius: 999px;
+  font: 400 0.95rem/1.35 var(--aoc-sans); text-align: center;
+  transition: transform 0.45s var(--aoc-ease);
+  pointer-events: none;
+}
+.aoc-toast.is-on { transform: translate(-50%, 0); }
+
+/* ==========================================================================
+   6. Sheets (dialogs), survey, payment note, research data
+   ========================================================================== */
+.aoc-sheet {
+  width: min(640px, calc(100vw - 20px)); max-width: none; max-height: none;
+  margin: auto; padding: 0; border: 0; overflow: visible;
+  background: transparent; color: var(--aoc-ink);
+  font-family: var(--aoc-sans);
+}
+.aoc-sheet--wide { width: min(860px, calc(100vw - 20px)); }
+.aoc-sheet *, .aoc-sheet *::before, .aoc-sheet *::after { box-sizing: border-box; }
+.aoc-sheet::backdrop { background: rgba(10, 7, 5, 0.74); }
+.aoc-sheet__paper {
+  position: relative;
+  max-height: calc(100vh - 28px); max-height: calc(100dvh - 28px); overflow: auto;
+  padding: clamp(24px, 5vw, 48px);
+  background-color: var(--aoc-paper); background-image: var(--aoc-grain);
+  border-radius: 3px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 30px 90px rgba(0, 0, 0, 0.6);
+  opacity: 0; transform: translateY(28px) rotate(-0.7deg);
+  transition: transform 0.34s var(--aoc-ease), opacity 0.24s;
+}
+.aoc-sheet.is-open .aoc-sheet__paper { opacity: 1; transform: none; }
+.aoc-sheet__label { margin: 0 0 0.5rem; font: 500 0.78rem/1 var(--aoc-sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.88; }
+.aoc-sheet__title { margin: 0 2.2rem 1.1rem 0; font: 400 clamp(1.8rem, 4.6vw, 2.7rem)/1.06 var(--aoc-serif); }
+.aoc-sheet__body { font-size: 1.02rem; line-height: 1.55; }
+.aoc-sheet__body p { margin: 0 0 1em; }
+.aoc-sheet__close {
+  position: absolute; right: 10px; top: 10px;
+  width: 44px; height: 44px; display: grid; place-items: center; padding: 0;
+  background: none; border: 0; border-radius: 50%; color: inherit; cursor: pointer;
+}
+.aoc-sheet__close:hover { background: rgba(16, 14, 12, 0.08); }
+.aoc-sheet__close:focus-visible { outline: 2px solid var(--aoc-ink); outline-offset: 2px; }
+.aoc-sheet__close svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
+.aoc-sheet .aoc-btn:focus-visible { outline-color: var(--aoc-ink); }
+
+.aoc-pay__demo {
+  padding: 0.9em 1.1em; border-left: 3px solid var(--aoc-red);
+  background: rgba(181, 53, 43, 0.08); font-size: 0.95rem;
+}
+
+.aoc-survey__intro { font-size: 1.05rem; }
+.aoc-scale { margin: 0 0 1.6rem; padding: 0; border: 0; min-width: 0; }
+.aoc-scale__q, .aoc-field__q { display: block; padding: 0; margin: 0 0 0.7rem; font: 500 1.04rem/1.4 var(--aoc-sans); }
+.aoc-scale__row { display: flex; align-items: center; gap: clamp(4px, 1.6vw, 12px); flex-wrap: wrap; }
+.aoc-scale__end { flex: 1 1 5.5em; font-size: 0.88rem; opacity: 0.92; }
+.aoc-scale__end:last-child { text-align: right; }
+.aoc-scale__dot { position: relative; flex: none; width: 46px; height: 46px; cursor: pointer; }
+.aoc-scale__dot input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.aoc-scale__dot span {
+  position: absolute; inset: 3px; display: grid; place-items: center;
+  border: 1.5px solid var(--aoc-ink); border-radius: 50%;
+  font: 400 1.15rem/1 var(--aoc-serif);
+  transition: background-color 0.15s, color 0.15s;
+}
+.aoc-scale__dot:hover span { background: rgba(16, 14, 12, 0.1); }
+.aoc-scale__dot input:checked + span { background: var(--aoc-ink); color: var(--aoc-cream); }
+.aoc-scale__dot input:focus-visible + span { outline: 2px solid var(--aoc-ink); outline-offset: 3px; }
+.aoc-field { display: block; margin: 0 0 1.4rem; }
+.aoc-field__input {
+  display: block; width: 100%; padding: 0.7em 0.85em;
+  font: 400 1rem/1.5 var(--aoc-sans); color: var(--aoc-ink);
+  background: rgba(255, 252, 244, 0.6); border: 1.5px solid rgba(16, 14, 12, 0.55); border-radius: 3px; resize: vertical;
+}
+.aoc-field__input:focus-visible { outline: 2px solid var(--aoc-ink); outline-offset: 2px; }
+.aoc-survey__error { margin: 0 0 1rem; padding: 0.7em 1em; background: rgba(181, 53, 43, 0.12); border-left: 3px solid var(--aoc-red); }
+.aoc-survey__error[hidden] { display: none; }
+.aoc-survey__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 0.4rem; }
+.aoc-survey__note { margin: 1.3rem 0 0 !important; font-size: 0.86rem; line-height: 1.45; opacity: 0.9; }
+
+.aoc-data__scroll { max-height: 42vh; overflow: auto; margin: 0 0 1.2rem; border: 1px solid rgba(16, 14, 12, 0.3); }
+.aoc-data__scroll:focus-visible { outline: 2px solid var(--aoc-ink); outline-offset: 2px; }
+.aoc-data__table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+.aoc-data__table th, .aoc-data__table td { padding: 0.55em 0.75em; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(16, 14, 12, 0.18); }
+.aoc-data__table th { position: sticky; top: 0; background: var(--aoc-paper-2); font-weight: 600; }
+.aoc-data__empty { font-style: italic; opacity: 0.9; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aoc-sheet__paper, .aoc-nudge, .aoc-toast, .aoc-tiles__veil, .aoc-row__n { transition: none; }
+}
+
+/* ==========================================================================
+   7. Homepage
+   Without motion (.aoc-home--still, or no JavaScript) every section below is
+   an ordinary, fully visible block. The class .aoc-home--live (added by
+   aoc-home.js) turns three of them into scenes that play as the page scrolls.
+   ========================================================================== */
+p.aoc-eyebrow {
+  margin: 0 0 1.1rem;
+  font: 500 0.8rem/1.2 var(--aoc-sans); letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--aoc-gold);
+}
+.aoc-home { position: relative; background: #0b0908; color: var(--aoc-cream); font-family: var(--aoc-sans); }
+.aoc-home *, .aoc-home *::before, .aoc-home *::after { box-sizing: border-box; }
+.aoc-home h2 {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(2.4rem, 6vw, 5.2rem)/0.98 var(--aoc-serif); letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.aoc-home h2 em, .aoc-hero__title em { font-style: italic; }
+.aoc-home p { margin: 0 0 1em; }
+
+/* ---- 1. hero ------------------------------------------------------------ */
+.aoc-hero { position: relative; background: #0b0908; }
+.aoc-hero__stage {
+  --s: 0.4;                                   /* size of the circle; driven by the scroll */
+  --ring: min(80vw, 86vh);
+  position: relative; overflow: hidden;
+  min-height: 100vh; min-height: 100svh;
+  display: grid; align-content: center; justify-items: center;
+  padding: 120px 6vw 90px;
+}
+.aoc-hero__sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aoc-sky__spin { animation: aoc-spin 360s linear infinite; }
+.aoc-sky__ray { fill: var(--aoc-gold); opacity: 0.92; }
+.aoc-sky__star { animation: aoc-twinkle 7s ease-in-out infinite; }
+.aoc-sky__star line { stroke: #6f68ff; stroke-width: 2.3; stroke-linecap: round; }
+@keyframes aoc-spin { to { transform: rotate(360deg); } }
+@keyframes aoc-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+/* without motion the words sit still in the middle, so the rays keep to the edges */
+.aoc-home:not(.aoc-home--live) .aoc-hero__sky {
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 62%, #000 100%);
+  mask-image: radial-gradient(ellipse 62% 58% at 50% 50%, transparent 62%, #000 100%);
+}
+.aoc-hero__paper, .aoc-hero__ring, .aoc-hero__cue { display: none; }
+.aoc-hero__head { position: relative; z-index: 3; text-align: center; }
+.aoc-hero__kicker {
+  margin: 0 0 1.5rem;
+  font: 500 clamp(0.7rem, 1.05vw, 0.9rem)/1.2 var(--aoc-sans); letter-spacing: 0.22em; text-transform: uppercase;
+}
+.aoc-hero__title { margin: 0; font: 400 clamp(3.5rem, 13.2vw, 13rem)/0.84 var(--aoc-serif); letter-spacing: -0.022em; }
+.aoc-hero__words {
+  position: relative; z-index: 3;
+  margin: 2.4rem auto 0 !important; max-width: 26ch;
+  font: 400 clamp(1.5rem, 3vw, 2.5rem)/1.14 var(--aoc-serif); text-align: center; text-wrap: balance;
+}
+.aoc-hero__note { position: relative; z-index: 3; margin: 2rem 0 0 !important; font-size: 0.86rem; opacity: 0.72; text-align: center; }
+
+.aoc-home--live .aoc-hero { height: 360vh; }
+.aoc-home--live .aoc-hero__stage {
+  position: sticky; top: 0; display: block;
+  height: 100vh; height: 100svh; min-height: 0; padding: 0;
+}
+/* the paper seen through the opening, and the fine line around it */
+.aoc-home--live .aoc-hero__paper {
+  display: block; position: absolute; inset: 0;
+  background-color: var(--aoc-paper); background-image: var(--aoc-grain);
+  clip-path: circle(calc(var(--ring) * var(--s) / 2) at 50% 50%);
+}
+.aoc-home--live .aoc-hero__ring {
+  display: block; position: absolute; left: 50%; top: 50%;
+  width: var(--ring); height: var(--ring);
+  margin: calc(var(--ring) / -2) 0 0 calc(var(--ring) / -2);
+  border: calc(1.5px / var(--s)) solid rgba(246, 238, 221, 0.9); border-radius: 50%;
+  transform: scale(var(--s));
+}
+/* The title is set twice, one copy exactly over the other: light type that shows
+   only outside the circle, and ink type that shows only inside it. As the circle
+   grows the letters change from one to the other along its edge. */
+.aoc-home--live .aoc-hero__head {
+  position: absolute; inset: 0;
+  display: grid; align-content: center; justify-items: center; padding: 0 4vw;
+  color: var(--aoc-cream);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--ring) * var(--s) / 2 - 0.5px), #000 calc(var(--ring) * var(--s) / 2 + 0.5px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent calc(var(--ring) * var(--s) / 2 - 0.5px), #000 calc(var(--ring) * var(--s) / 2 + 0.5px));
+}
+.aoc-home--live .aoc-hero__head--ink {
+  color: var(--aoc-ink);
+  -webkit-mask-image: none; mask-image: none;
+  clip-path: circle(calc(var(--ring) * var(--s) / 2) at 50% 50%);
+}
+.aoc-home--live .aoc-hero__words {
+  position: absolute; inset: 0; margin: 0 !important; max-width: none;
+  display: grid; place-content: center; padding: 0 max(6vw, 22px);
+  color: var(--aoc-ink);
+  font-size: clamp(2rem, 6.3vw, 6.6rem); line-height: 1.01; letter-spacing: -0.016em;
+}
+.aoc-home--live .aoc-hero__words > span[aria-hidden] { display: block; max-width: 17.5em; }
+.aoc-word { display: inline-block; white-space: nowrap; }
+.aoc-char { display: inline-block; }
+.aoc-home--live .aoc-hero__note {
+  position: absolute; left: clamp(16px, 3.2vw, 44px); bottom: 20px; margin: 0 !important;
+  padding: 3px 0; background: #0b0908; box-shadow: 0 0 0 8px #0b0908;
+  color: var(--aoc-cream); opacity: 0.85; text-align: left;
+}
+.aoc-home--live .aoc-hero__cue {
+  position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0;
+  font: 500 0.68rem/1 var(--aoc-sans); letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--aoc-cream);
+}
+.aoc-hero__cue span { width: 1px; height: 26px; background: currentColor; transform-origin: top; animation: aoc-cue 2.4s ease-in-out infinite; }
+@keyframes aoc-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+@media (max-width: 700px) {
+  .aoc-home--live .aoc-hero__note { left: 0; right: 0; bottom: 84px; width: max-content; max-width: 92%; margin: 0 auto !important; text-align: center; }
+}
+
+/* ---- 2. how it works ------------------------------------------------------ */
+.aoc-how { position: relative; background-color: var(--aoc-paper); background-image: var(--aoc-grain); color: var(--aoc-ink); }
+.aoc-how p.aoc-eyebrow { color: var(--aoc-red); }
+.aoc-how__stage {
+  max-width: 1280px; margin: 0 auto;
+  padding: clamp(70px, 12vh, 150px) clamp(20px, 5vw, 64px);
+  display: grid; gap: clamp(20px, 3vw, 48px) clamp(28px, 5vw, 80px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-areas: 'head art' 'steps art';
+  align-items: center;
+}
+.aoc-how__head { grid-area: head; align-self: end; }
+.aoc-how__head p { max-width: 44ch; font-size: clamp(1rem, 1.25vw, 1.16rem); line-height: 1.55; }
+.aoc-how__art { grid-area: art; }
+.aoc-how__steps { grid-area: steps; align-self: start; list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.aoc-star { display: block; width: 100%; height: auto; max-height: 72vh; overflow: visible; }
+.aoc-star__sheet { fill: rgba(255, 253, 246, 0.6); stroke: var(--aoc-ink); stroke-width: 2.4; stroke-linejoin: round; }
+.aoc-star__line { stroke: var(--aoc-ink); stroke-width: 2.4; stroke-linecap: round; }
+.aoc-star__ray { stroke: rgba(16, 14, 12, 0.5); stroke-width: 1.5; stroke-dasharray: 5 7; stroke-linecap: round; }
+.aoc-star__mark path { stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.aoc-how__step { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1.1rem; align-items: start; }
+.aoc-how__n { grid-row: span 2; font: italic 400 clamp(3rem, 5vw, 4.4rem)/0.86 var(--aoc-serif); color: var(--aoc-red); }
+.aoc-how__step h3 { margin: 0; font: 400 clamp(1.7rem, 2.6vw, 2.3rem)/1.05 var(--aoc-serif); }
+.aoc-how__step p { margin: 0.4rem 0 0; max-width: 40ch; line-height: 1.5; }
+
+.aoc-home--live .aoc-how { height: 420vh; }
+.aoc-home--live .aoc-how__stage {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  padding-top: clamp(64px, 10vh, 110px); padding-bottom: clamp(20px, 5vh, 60px);
+  align-content: center;
+}
+.aoc-home--live .aoc-how__steps { display: block; position: relative; min-height: 10.5rem; }
+.aoc-home--live .aoc-how__step { position: absolute; left: 0; right: 0; top: 0; }
+
+/* Where the words and the drawing sit side by side, this section is set large: the heading
+   fills its column and the drawing takes more than half the width. Every size follows the
+   window (and the heading follows its own column), so the section keeps its proportions
+   from a small laptop to a very wide monitor. A phone keeps the compact layout below. */
+@media (min-width: 821px) {
+  .aoc-how__stage {
+    max-width: 1900px;
+    gap: clamp(20px, 3.4vw, 72px) clamp(28px, 5vw, 96px);
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+  .aoc-how__head { container-type: inline-size; }       /* lets the heading measure itself against its column */
+  .aoc-how p.aoc-eyebrow { font-size: clamp(0.8rem, 0.82vw, 1.08rem); margin-bottom: 1.3em; }
+  .aoc-home .aoc-how__head h2 {
+    margin-bottom: 0.2em;
+    font-size: clamp(2.4rem, min(6.3vw, 12.5vh), 9.4rem);       /* for a browser that does not know the next line */
+    font-size: clamp(2.4rem, min(19.4cqw, 12.5vh), 9.4rem);     /* "Data, drawn" just fills the column; never too tall for the window */
+    line-height: 0.94; letter-spacing: -0.018em;
+  }
+  .aoc-how__head p { max-width: 42ch; font-size: clamp(1rem, 1.3vw, 1.55rem); }
+  .aoc-how__step { column-gap: clamp(1.1rem, 1.5vw, 2rem); }
+  .aoc-how__n { font-size: clamp(3rem, 5.2vw, 6.6rem); }
+  .aoc-how__step h3 { font-size: clamp(1.7rem, 2.7vw, 3.5rem); }
+  .aoc-how__step p { font-size: clamp(1rem, 1.2vw, 1.45rem); }
+  .aoc-home--live .aoc-how__steps { min-height: clamp(10.5rem, 13vw, 15.5rem); }
+}
+
+@media (max-width: 820px) {
+  .aoc-how__stage { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'art' 'steps'; }
+  .aoc-home--live .aoc-how__head h2 { font-size: clamp(2rem, 9vw, 3rem); margin-bottom: 0.6rem; }
+  .aoc-home--live .aoc-how__head p { font-size: 0.95rem; line-height: 1.45; margin: 0; }
+  .aoc-home--live .aoc-star { max-height: 34vh; max-height: 34svh; }
+  .aoc-home--live .aoc-how__steps { min-height: 8.6rem; }
+  .aoc-home--live .aoc-how__step p { font-size: 0.95rem; }
+}
+
+/* ---- 3. the tiles gather --------------------------------------------------- */
+.aoc-wall { position: relative; background: #0b0908; color: var(--aoc-cream); }
+.aoc-wall__stage {
+  max-width: 1280px; margin: 0 auto;
+  padding: clamp(70px, 12vh, 150px) clamp(20px, 5vw, 64px);
+  display: grid; gap: 36px clamp(28px, 5vw, 80px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  align-items: center;
+}
+.aoc-wall__gl { display: none; }
+.aoc-wall__still { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3.2%; width: min(100%, 400px); justify-self: center; order: 2; }
+.aoc-wall__still img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.7)); }
+.aoc-wall__text p { max-width: 42ch; font-size: clamp(1rem, 1.25vw, 1.16rem); line-height: 1.55; color: rgba(246, 238, 221, 0.86); }
+.aoc-wall__text .aoc-btn { margin-top: 0.8rem; }
+
+.aoc-home--live .aoc-wall {
+  /* It starts two screens before the drawing section ends: one screen to slide
+     (unseen) into place, one for its circle to open while the drawing is still pinned. */
+  height: 470vh; margin-top: -200vh; z-index: 2;
+  background: none; pointer-events: none;
+}
+.aoc-home--live .aoc-wall__stage {
+  --hole: 0;
+  position: sticky; top: 0; display: block; overflow: hidden;
+  height: 100vh; height: 100svh; max-width: none; padding: 0;
+  background: #0b0908; pointer-events: auto;
+  clip-path: circle(calc(var(--hole) * 1vmax) at var(--hx, 50%) var(--hy, 50%));
+}
+.aoc-home--live .aoc-wall__stage.is-3d .aoc-wall__gl { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.aoc-home--live .aoc-wall__stage.is-3d .aoc-wall__still { display: none; }
+.aoc-home--live .aoc-wall__still { position: absolute; right: 9vw; top: 50%; transform: translateY(-50%); width: min(32vw, 44vh); }
+.aoc-home--live .aoc-wall__text {
+  position: absolute; left: clamp(20px, 6.5vw, 100px); top: 50%; transform: translateY(-50%);
+  width: min(470px, 38vw);
+}
+@media (max-aspect-ratio: 115/100) {
+  .aoc-home--live .aoc-wall__text {
+    left: 0; right: 0; top: auto; bottom: 0; transform: none; width: auto;
+    padding: 70px 22px 30px;
+    background: linear-gradient(transparent, rgba(11, 9, 8, 0.94) 38%);
+  }
+  .aoc-home--live .aoc-wall__text h2 { font-size: clamp(1.9rem, 8.4vw, 2.8rem); margin-bottom: 0.7rem; }
+  .aoc-home--live .aoc-wall__text p { font-size: 0.95rem; line-height: 1.45; margin-bottom: 0.4rem; }
+  .aoc-home--live .aoc-wall__still { right: auto; left: 50%; top: 9vh; transform: translateX(-50%); width: min(62vw, 40vh); }
+}
+
+/* ---- 4. photographs from the Consent Lab ------------------------------------ */
+.aoc-lab {
+  position: relative; z-index: 3;
+  overflow: hidden; overflow: clip;        /* "clip" trims the prints the same way, and lets the film behind ride down with the window */
+  padding: clamp(80px, 13vh, 160px) clamp(20px, 5vw, 64px);
+  display: grid; gap: 40px clamp(28px, 4vw, 64px);
+  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); align-items: center;
+  color: var(--aoc-cream);
+  background-color: #1d130b;
+  background-image: linear-gradient(rgba(14, 9, 5, 0.6), rgba(14, 9, 5, 0.74)), var(--aoc-desk-img);
+  background-size: auto, max(1400px, 100vw) auto; background-position: center;
+}
+.aoc-lab__text p { max-width: 40ch; line-height: 1.55; color: rgba(246, 238, 221, 0.88); }
+.aoc-lab__prints {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: min-content; align-items: center;
+}
+/* prints laid out on the desk, overlapping, none quite straight */
+.aoc-lab__prints li {
+  padding: clamp(5px, 0.7vw, 11px); background: #f5f0e6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+.aoc-lab__prints img { display: block; width: 100%; height: auto; }
+.aoc-lab__prints li:nth-child(1) { grid-column: 1 / span 6; grid-row: 1; rotate: -3.2deg; z-index: 2; }
+.aoc-lab__prints li:nth-child(2) { grid-column: 6 / span 4; grid-row: 1; rotate: 2.4deg; z-index: 3; margin-top: 18%; }
+.aoc-lab__prints li:nth-child(3) { grid-column: 9 / span 4; grid-row: 1; rotate: -1.6deg; z-index: 1; margin-top: -30%; }
+.aoc-lab__prints li:nth-child(4) { grid-column: 2 / span 4; grid-row: 2; rotate: 3.4deg; z-index: 4; margin-top: -22%; }
+.aoc-lab__prints li:nth-child(5) { grid-column: 7 / span 3; grid-row: 2; rotate: -4deg; z-index: 5; margin-top: -34%; }
+@media (max-width: 860px) {
+  .aoc-lab { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- 5. the letterbox ---------------------------------------------------------- */
+.aoc-post {
+  position: relative; z-index: 3; text-align: center;
+  padding: clamp(84px, 15vh, 180px) 22px;
+  background-color: var(--aoc-paper); background-image: var(--aoc-grain); color: var(--aoc-ink);
+}
+.aoc-post p { max-width: 40ch; margin: 0 auto 1.8rem; font-size: clamp(1rem, 1.25vw, 1.16rem); }
+.aoc-post__slot {
+  width: min(330px, 72vw); height: 56px; margin: 0 auto 2.6rem;
+  display: grid; place-items: center; border-radius: 9px;
+  background: linear-gradient(#d2ab54, #a27c2c 55%, #8a6622);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, 0.7), inset 0 -2px 3px rgba(60, 40, 5, 0.5), 0 10px 24px rgba(60, 40, 10, 0.35);
+}
+.aoc-post__slot span { width: 80%; height: 13px; border-radius: 7px; background: #140e08; box-shadow: inset 0 3px 5px #000, 0 1px 0 rgba(255, 235, 180, 0.5); }
+
+@media (prefers-reduced-motion: reduce) {
+  .aoc-sky__spin, .aoc-sky__star, .aoc-hero__cue span { animation: none; }
+}
+
+/* ==========================================================================
+   8. Letterbox
+   A black front door with a brass letter plate beside a sheet of writing paper.
+   ========================================================================== */
+.aoc-letterbox {
+  position: relative;
+  display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  min-height: 100vh; min-height: 100svh;
+  background: #0d0c0b; color: var(--aoc-cream); font-family: var(--aoc-sans);
+}
+.aoc-letterbox *, .aoc-letterbox *::before, .aoc-letterbox *::after { box-sizing: border-box; }
+.aoc-letterbox__desk {
+  grid-column: 1; grid-row: 1; justify-self: end;
+  width: 100%; max-width: 700px;
+  padding: clamp(104px, 16vh, 170px) clamp(20px, 5vw, 64px) clamp(56px, 9vh, 110px);
+}
+.aoc-letterbox__desk h1 {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(2.7rem, 6.2vw, 5.4rem)/0.97 var(--aoc-serif); letter-spacing: -0.012em; text-wrap: balance;
+}
+.aoc-letterbox__desk h1 em, .aoc-letter__done h2 em { font-style: italic; color: var(--aoc-paper-2); }
+.aoc-letterbox p.aoc-letterbox__lead { margin: 0; max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.55; color: rgba(246, 238, 221, 0.86); }
+
+/* ---- the door ------------------------------------------------------------- */
+.aoc-letterbox__door { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: 100vh; height: 100svh; }
+.aoc-door {
+  position: absolute; inset: 0; overflow: hidden;
+  background:
+    linear-gradient(98deg, rgba(255, 255, 255, 0.07), transparent 22%, rgba(255, 255, 255, 0.035) 58%, transparent 80%),
+    linear-gradient(#191817, #0f0e0d);
+  box-shadow: inset 26px 0 40px -18px #000, inset 1px 0 0 rgba(255, 255, 255, 0.07);
+}
+/* raised and fielded panels, lit from the upper left */
+.aoc-door__panel {
+  position: absolute; left: 15%; right: 15%; border-radius: 2px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 40%);
+  box-shadow:
+    inset 2px 2px 3px rgba(255, 255, 255, 0.07), inset -3px -3px 6px rgba(0, 0, 0, 0.8),
+    0 0 0 9px #131211, -1px -1px 0 9px rgba(255, 255, 255, 0.05), 3px 4px 10px 10px rgba(0, 0, 0, 0.55);
+}
+.aoc-door__panel--top { top: 9%; height: 34%; }
+.aoc-door__panel--low { top: 68%; bottom: 7%; }
+
+.aoc-plate {
+  --shine: 34%;
+  position: absolute; left: 50%; top: 55.5%;
+  width: min(74%, 400px); aspect-ratio: 3.3 / 1;
+  translate: -50% -50%;
+  border-radius: 10px;
+  background: linear-gradient(112deg, #7d5b1c 0%, #c9a24a calc(var(--shine) - 22%), #f7e6a8 var(--shine), #caa14a calc(var(--shine) + 22%), #7d5b1c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 205, 0.85), inset 0 -3px 4px rgba(64, 42, 4, 0.6), 0 3px 4px rgba(0, 0, 0, 0.7), 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+.aoc-plate__word {
+  position: absolute; left: 0; right: 0; top: 13%;
+  text-align: center;
+  font: 400 clamp(0.72rem, 1.5vw, 1.02rem)/1 var(--aoc-serif); letter-spacing: 0.44em; text-indent: 0.44em; text-transform: uppercase;
+  color: rgba(74, 50, 8, 0.82); text-shadow: 0 1px 0 rgba(255, 244, 200, 0.7);
+}
+.aoc-plate__screw {
+  position: absolute; top: 50%; width: 4.2%; aspect-ratio: 1; margin-top: -2.1%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f5e3a4, #8a6622 70%);
+  box-shadow: inset 0 0 0 1px rgba(60, 40, 5, 0.5), 0 1px 1px rgba(255, 240, 190, 0.5);
+}
+.aoc-plate__screw:nth-of-type(1) { left: 3.4%; }
+.aoc-plate__screw:nth-of-type(2) { right: 3.4%; }
+.aoc-plate__slot {
+  position: absolute; left: 11%; right: 11%; bottom: 20%; height: 27%;
+  border-radius: 6px; background: #080604;
+  box-shadow: inset 0 5px 9px #000, 0 1px 0 rgba(255, 238, 180, 0.65);
+  perspective: 520px;
+}
+.aoc-plate__flap {
+  position: absolute; inset: 0; border-radius: 5px;
+  transform-origin: 50% 0;                    /* hinged along its top edge, swings inwards */
+  background: linear-gradient(#e0bd66, #b98f38 48%, #9c7526);
+  box-shadow: inset 0 1px 0 rgba(255, 247, 210, 0.8), inset 0 -2px 3px rgba(70, 46, 4, 0.55), 0 2px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* ---- the letter --------------------------------------------------------------- */
+.aoc-letter {
+  position: relative; margin-top: clamp(28px, 4vh, 44px);
+  padding: clamp(20px, 3vw, 38px);
+  background-color: var(--aoc-paper); background-image: var(--aoc-grain); color: var(--aoc-ink);
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 3px rgba(0, 0, 0, 0.4), 0 26px 64px rgba(0, 0, 0, 0.6);
+  rotate: -0.7deg;
+}
+.aoc-letter[hidden], .aoc-letter__done[hidden] { display: none; }
+.aoc-letter__label { display: block; margin: 0 0 0.5rem; font: 500 0.78rem/1 var(--aoc-sans); letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.88; }
+.aoc-letter__note {
+  display: block; width: 100%; min-height: 8.75em; margin: 0; padding: 0 2px; resize: vertical;
+  border: 0; border-radius: 0; color: #1f2747;
+  font: 500 clamp(1.35rem, 2.1vw, 1.65rem)/1.75em var(--aoc-hand);
+  /* ruled lines that scroll with the writing */
+  background: linear-gradient(transparent calc(100% - 1px), rgba(31, 39, 71, 0.24) 0) local 0 0 / 100% 1.75em;
+}
+.aoc-letter__note::placeholder { color: rgba(31, 39, 71, 0.72); }
+.aoc-letter__note:focus-visible { outline: 2px solid var(--aoc-violet); outline-offset: 6px; }
+.aoc-letter__pic { margin: 1.3rem 0 0; }
+.aoc-letter__add {
+  display: inline-flex; align-items: center; gap: 0.6em; min-height: 48px; padding: 0.5em 1.1em;
+  font: 500 0.98rem/1.2 var(--aoc-sans);
+  border: 1.5px dashed rgba(16, 14, 12, 0.6); border-radius: 999px; cursor: pointer;
+  transition: background-color 0.2s;
+}
+.aoc-letter__add:hover { background: rgba(16, 14, 12, 0.07); }
+.aoc-letter__add svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; }
+.aoc-letter__add:focus-visible,
+input:focus-visible + .aoc-letter__add { outline: 2px solid var(--aoc-violet); outline-offset: 3px; }
+.aoc-letter__preview { display: flex; align-items: flex-end; gap: 14px; margin: 1rem 0 0; }
+.aoc-letter__preview[hidden] { display: none; }
+.aoc-letter__preview img {
+  display: block; max-width: min(46%, 220px); max-height: 220px; padding: 6px; background: #fbf8f1;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 22px rgba(0, 0, 0, 0.3); rotate: 2deg;
+}
+.aoc-letter__remove {
+  min-height: 44px; padding: 0 0.3em; background: none; border: 0; cursor: pointer;
+  font: 400 0.95rem var(--aoc-sans); color: inherit; text-decoration: underline; text-underline-offset: 0.22em;
+}
+.aoc-letter__remove:focus-visible { outline: 2px solid var(--aoc-violet); outline-offset: 2px; }
+.aoc-letter__guide { margin: 1.3rem 0 1.2rem; font-size: 0.88rem; line-height: 1.5; opacity: 0.92; }
+.aoc-letter__error { margin: 0 0 1.1rem; padding: 0.7em 1em; background: rgba(181, 53, 43, 0.12); border-left: 3px solid var(--aoc-red); }
+.aoc-letter__error[hidden] { display: none; }
+.aoc-letter .aoc-btn:focus-visible { outline-color: var(--aoc-ink); }
+
+.aoc-letter__done { margin-top: clamp(28px, 4vh, 44px); }
+.aoc-letter__done h2 { margin: 0 0 0.8rem; font: 400 clamp(2.2rem, 4.6vw, 3.6rem)/1 var(--aoc-serif); }
+.aoc-letter__done p { margin: 0 0 1.6rem; max-width: 44ch; line-height: 1.55; color: rgba(246, 238, 221, 0.86); }
+
+/* the envelope that carries the letter to the door, and the edge it disappears behind */
+.aoc-envelope {
+  position: fixed; left: 0; top: 0; z-index: 70; pointer-events: none;
+  background-color: #f1e7d2; background-image: var(--aoc-grain); border-radius: 3px;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.35), 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+.aoc-envelope::before {                      /* the flap */
+  content: ''; position: absolute; inset: 0; border-radius: 3px;
+  clip-path: polygon(0 0, 100% 0, 50% 60%);
+  background: linear-gradient(#e9dcc0, #d9c9a6);
+}
+.aoc-envelope::after {                       /* the address side showing faintly through */
+  content: ''; position: absolute; left: 30%; right: 30%; bottom: 20%; height: 1px;
+  background: rgba(31, 39, 71, 0.28); box-shadow: 0 -9px 0 rgba(31, 39, 71, 0.22);
+}
+.aoc-chute { position: fixed; left: 0; right: 0; top: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+.aoc-chute .aoc-envelope { position: absolute; }
+
+@media (max-width: 860px) {
+  .aoc-letterbox { grid-template-columns: minmax(0, 1fr); }
+  .aoc-letterbox__door { grid-column: 1; grid-row: 1; position: relative; height: 44vh; height: 44svh; min-height: 250px; }
+  .aoc-letterbox__desk { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: none; padding-top: 34px; }
+  .aoc-door__panel--top { top: -6%; height: 34%; }
+  .aoc-door__panel--low { top: 82%; bottom: -20%; }
+  .aoc-plate { top: 57%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aoc-letter__add { transition: none; }
+}
+
+/* ==========================================================================
+   9. The film behind the pages (aoc-film.js)
+   A canvas that fills the window behind a page or a scene. It is only ever
+   added by the script, so without the script (or without motion) these rules
+   do nothing and every page looks as it did.
+   ========================================================================== */
+.aoc-film { display: block; pointer-events: none; }
+/* inside something that already fills the window and stays put (a pinned homepage scene, the door): it fills it too */
+.has-film-inside > .aoc-film { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+/* behind a whole page or section: a rail as tall as the page, and the film rides down it with the window.
+   "isolation" keeps the rail above the page's own background and below everything else on it. */
+.has-film { position: relative; isolation: isolate; }
+.aoc-film-rail {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 0; z-index: -1; pointer-events: none;
+  /* The film is a window tall, so on a shorter section it would hang out of the bottom. This trims it to
+     the section. (Not "overflow: hidden": that would stop the film riding down with the window.) */
+  -webkit-clip-path: inset(0); clip-path: inset(0);
+}
+.aoc-film-rail > .aoc-film { position: sticky; top: 0; width: 100%; height: 100vh; }
+/* A scene that is only light (over the dark door) is added to the page beneath it, so its black
+   changes nothing. A scene that is only shadow (over paper) multiplies the page beneath it, so its
+   white changes nothing. A browser that cannot blend like this is given no such scene at all. */
+.aoc-film-over--light { mix-blend-mode: screen; }
+.aoc-film-over--shadow { mix-blend-mode: multiply; }
+@supports not (mix-blend-mode: multiply) { .aoc-film-over { display: none; } }
+/* on Squarespace the film is hung in the section that holds the tiles, so the content must sit above it */
+.page-section.has-film > .content-wrapper { position: relative; z-index: 1; }

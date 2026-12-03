@@ -1,0 +1,110 @@
+/*!
+ * The Art of Consent - DEMO SHELL ONLY (the "sun print" edition)
+ * Page chrome for the local demo: the base page, navigation, footer and the
+ * plain text sections. None of this is pasted into Squarespace - there the
+ * site's own header, footer, fonts and text blocks do this job.
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 400 1.0625rem/1.6 var(--aoc-sans);
+  color: var(--aoc-ink);
+  background: var(--aoc-paper);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; }
+
+.aoc-skip {
+  position: fixed; left: 12px; top: -90px; z-index: 100;
+  padding: 0.7em 1.1em; background: var(--aoc-sun); color: var(--aoc-ink);
+  border-radius: 3px; text-decoration: none; font: 400 1rem var(--aoc-mono);
+}
+.aoc-skip:focus { top: 12px; outline: 3px solid var(--aoc-ink); outline-offset: 3px; }
+
+/* ---- navigation: a blue label and four index tabs hanging from the top edge ------
+   Each is a solid piece of card, so it reads the same over paper, blue or red. */
+.aoc-nav {
+  position: absolute; left: 0; right: 0; top: 0; z-index: var(--aoc-z-nav);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 0 clamp(8px, 3.2vw, 44px);
+  pointer-events: none;
+}
+.aoc-nav--fixed { position: fixed; }
+.aoc-nav > * { pointer-events: auto; }
+.aoc-nav__mark {
+  display: inline-flex; align-items: flex-end; min-height: 54px; padding: 0 0.9em 0.6em;
+  font: italic 400 clamp(1.05rem, 1.5vw, 1.36rem)/1 var(--aoc-serif); letter-spacing: -0.005em;
+  color: var(--aoc-cream); background: var(--aoc-blue); text-decoration: none; white-space: nowrap;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 3px 0 var(--aoc-sun), 0 10px 20px rgba(3, 12, 30, 0.22);
+}
+.aoc-nav__links { display: flex; align-items: flex-start; gap: clamp(3px, 0.5vw, 8px); margin: 0; padding: 0; list-style: none; }
+.aoc-nav__links a {
+  display: inline-flex; align-items: flex-end; min-height: 44px; padding: 0 0.85em 0.55em;
+  font: 400 0.92rem/1 var(--aoc-mono); letter-spacing: 0.03em;
+  color: var(--aoc-ink); background: var(--aoc-white); text-decoration: none;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 1.5px 0 rgba(16, 27, 45, 0.35), 0 10px 20px rgba(3, 12, 30, 0.18);
+  transition: min-height 0.2s var(--aoc-ease), background-color 0.2s;
+}
+.aoc-nav__links a:hover { min-height: 52px; background: var(--aoc-sun); }
+.aoc-nav__links a[aria-current='page'] { min-height: 58px; color: #fff; background: var(--aoc-red); }
+.aoc-nav a:focus-visible { outline: 3px solid var(--aoc-ink); outline-offset: 2px; box-shadow: 0 0 0 8px var(--aoc-sun); }
+@media (max-width: 520px) {
+  .aoc-nav { gap: 6px; }
+  .aoc-nav__mark { min-height: 48px; padding: 0 0.6em 0.55em; font-size: 0.92rem; }
+  .aoc-nav__links { gap: 2px; }
+  .aoc-nav__links a { padding: 0 0.5em 0.5em; font-size: 0.72rem; letter-spacing: 0; }
+}
+@media (max-width: 372px) {
+  .aoc-nav__links li:first-child { display: none; }      /* the label already leads home */
+}
+@media (prefers-reduced-motion: reduce) { .aoc-nav__links a { transition: none; } }
+
+/* ---- the page the tiles are laid out on --------------------------------------- */
+.aoc-desk {
+  position: relative;
+  padding-bottom: clamp(70px, 12vh, 150px);
+  background-color: var(--aoc-paper);
+  background-image: var(--aoc-dots), var(--aoc-grain);
+  background-size: var(--aoc-dot-gap) var(--aoc-dot-gap), auto;
+}
+
+.aoc-head {
+  max-width: 1240px; margin: 0 auto;
+  padding: clamp(116px, 18vh, 200px) clamp(18px, 3vw, 36px) clamp(36px, 6vh, 76px);
+}
+.aoc-head h1 {
+  margin: 0 0 1.3rem; max-width: 14ch;
+  font: 400 clamp(3rem, 8.6vw, 7.2rem)/0.92 var(--aoc-serif); letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.aoc-head h1 em { font-style: italic; font-weight: 300; color: var(--aoc-red-ink); }
+.aoc-head p:not(.aoc-eyebrow) { margin: 0; max-width: 58ch; font-size: clamp(1.04rem, 1.4vw, 1.22rem); }
+
+.aoc-demo-tools {
+  max-width: 1240px; margin: clamp(40px, 7vh, 80px) auto 0; padding: 0 clamp(18px, 3vw, 36px);
+  display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center;
+  font: 400 0.92rem var(--aoc-mono); color: var(--aoc-ink);
+}
+.aoc-demo-tools button {
+  min-height: 44px; padding: 0 0.2em; background: none; border: 0; cursor: pointer;
+  font: inherit; color: var(--aoc-blue); text-decoration: underline; text-decoration-color: var(--aoc-red); text-underline-offset: 0.25em; text-decoration-thickness: 2px;
+}
+.aoc-demo-tools button:hover { text-decoration-thickness: 4px; }
+.aoc-demo-tools button:focus-visible { outline: var(--aoc-focus); outline-offset: 3px; }
+
+/* ---- footer: the colophon ---------------------------------------------------------- */
+.aoc-foot {
+  padding: clamp(40px, 7vh, 72px) clamp(18px, 4vw, 44px) clamp(28px, 5vh, 48px);
+  background: var(--aoc-blue-deep); color: var(--aoc-cream);
+  border-top: 4px solid var(--aoc-sun);
+  font-size: 0.96rem; line-height: 1.55;
+}
+.aoc-foot__in { max-width: 1240px; margin: 0 auto; display: grid; gap: 22px 48px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.aoc-foot h2 { margin: 0 0 0.6rem; font: italic 400 1.7rem/1.1 var(--aoc-serif); color: #fff; }
+.aoc-foot p { margin: 0 0 0.6em; }
+.aoc-foot a { color: #fff; text-decoration-color: var(--aoc-sun); text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+.aoc-foot a:focus-visible { outline: 3px solid var(--aoc-sun); outline-offset: 3px; }
+.aoc-foot__small { grid-column: 1 / -1; margin-top: 8px; padding-top: 18px; border-top: 1px dashed rgba(243, 240, 230, 0.4); font: 400 0.84rem/1.5 var(--aoc-mono); color: var(--aoc-sky); }
